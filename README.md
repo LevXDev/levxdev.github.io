@@ -8,6 +8,7 @@ Official developer portfolio and open-source app hub for **LevXDev** (`@LevXDev`
 - **[LevserCast](https://github.com/LevXDev/levser-cast)** — `2.36 MB` Lite native AirPlay 2 receiver for iPhone/iPad/Mac on Windows at `60 FPS`, zero Bonjour.
 - **[Levroid Cast](https://github.com/LevXDev/levroid-cast)** — `0.54 MB` Windows + `10.7 MB` Kotlin Android APK for `1080p 60 FPS` Wi-Fi QR & USB ADB mirroring.
 - **[codex-auto-handover](https://github.com/LevXDev/codex-auto-handover)** — `5%` quota-guard session handover skill for OpenAI Codex CLI.
+- **[youtube-agent-codex-skill](https://github.com/LevXDev/youtube-agent-codex-skill)** — `11` native OpenAI Codex YouTube channel skills + `6` zero-dependency Python CLI tools.
 
 ## License
 MIT

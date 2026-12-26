@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>LevXDev — Native Rust Apps &amp; Open-Source Software</title>
-  <meta name="description" content="LevXDev (@LevXDev) — Independent Rust systems developer. All open-source apps with real logos, benchmarks, key numbers, and features: Levser Browser, LevPCTR, LevserCast, Levroid Cast, and codex-auto-handover.">
+  <meta name="description" content="LevXDev (@LevXDev) — Independent Rust systems developer. All open-source apps and Codex skills with real logos, benchmarks, key numbers, and features: Levser Browser, LevPCTR, LevserCast, Levroid Cast, codex-auto-handover, and youtube-agent-codex-skill.">
   <meta name="theme-color" content="#000000">
   <meta property="og:title" content="LevXDev — Native Rust Apps & Open-Source Software">
   <meta property="og:description" content="Sub-megabyte native Windows & Android software engineered in pure Rust by LevXDev (@LevXDev).">
@@ -1856,7 +1856,7 @@
           <img src="assets/logos/levsercast.png" alt="">
           <img src="assets/logos/levroidcast.png" alt="">
         </span>
-        <span>5 shipped open-source projects</span>
+        <span>6 shipped open-source projects</span>
       </div>
     </div>
   </div>
@@ -1968,7 +1968,7 @@
         </div>
         <div class="sec-head-right">
           <p class="sec-sub">
-            All five open-source projects published under LevXDev — with real performance metrics, binary sizes, key features, and direct GitHub releases.
+            All six open-source projects published under LevXDev — with real performance metrics, binary sizes, key features, and direct GitHub releases.
           </p>
           <img class="levi-coding-vignette pixel-art" src="assets/pixel/levi-coding.png" alt="Pixel art Levi coding in Rust with a steaming teacup">
         </div>
@@ -2108,37 +2108,65 @@
           </div>
         </article>
 
-        <!-- 05: codex-auto-handover (Wide Full-Row Feature Card) -->
-        <article class="app-card app-card--wide" data-reveal>
-          <div style="display:flex;flex-direction:column;gap:20px;">
-            <div class="card-top">
-              <div class="card-brand">
-                <div class="card-logo"><img src="assets/logos/codex-handover.png" alt="codex-auto-handover logo"></div>
-                <div>
-                  <h3 class="card-title">codex-auto-handover</h3>
-                  <p class="card-sub">OpenAI Codex CLI Skill · Session Continuity Automation</p>
-                </div>
+        <!-- 05: codex-auto-handover -->
+        <article class="app-card" data-reveal>
+          <div class="card-top">
+            <div class="card-brand">
+              <div class="card-logo"><img src="assets/logos/codex-handover.png" alt="codex-auto-handover logo"></div>
+              <div>
+                <h3 class="card-title">codex-auto-handover</h3>
+                <p class="card-sub">OpenAI Codex CLI Skill · Session Continuity</p>
               </div>
-              <span class="ver-pill">Codex Skill · MIT</span>
             </div>
-
-            <div class="card-nums">
-              <div class="num-cell"><span class="num-val">5%</span><span class="num-lbl">Quota Guard</span></div>
-              <div class="num-cell"><span class="num-val">5h</span><span class="num-lbl">Window Protection</span></div>
-              <div class="num-cell"><span class="num-val">0</span><span class="num-lbl">Lost Progress</span></div>
-            </div>
+            <span class="ver-pill">Codex Skill · MIT</span>
           </div>
 
-          <div style="display:flex;flex-direction:column;gap:20px;">
-            <ul class="feat-list">
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Triggers automatic handover when remaining <strong>5-hour Codex quota reaches 5%</strong></span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Captures edited files, test state, architecture decisions, and exact next step</span></li>
-              <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Drop-in skill folder for OpenAI Codex CLI — zero external dependencies</span></li>
-            </ul>
+          <div class="card-nums">
+            <div class="num-cell"><span class="num-val">5%</span><span class="num-lbl">Quota Guard</span></div>
+            <div class="num-cell"><span class="num-val">5h</span><span class="num-lbl">Window Safe</span></div>
+            <div class="num-cell"><span class="num-val">0</span><span class="num-lbl">Lost Progress</span></div>
+          </div>
 
-            <div class="card-actions">
-              <a class="btn btn-solid btn-sm" href="https://github.com/LevXDev/codex-auto-handover" target="_blank" rel="noopener">View Skill on GitHub ↗</a>
+          <ul class="feat-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Triggers automatic handover when remaining <strong>5-hour Codex quota reaches 5%</strong></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Captures edited files, test state, architecture decisions, and exact next steps</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>PostToolUse / Stop lifecycle hook writing a clean <strong>HANDOVER.md</strong></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Drop-in skill folder for OpenAI Codex CLI — zero external dependencies</span></li>
+          </ul>
+
+          <div class="card-actions">
+            <a class="btn btn-solid btn-sm" href="https://github.com/LevXDev/codex-auto-handover" target="_blank" rel="noopener">View Skill on GitHub ↗</a>
+          </div>
+        </article>
+
+        <!-- 06: youtube-agent-codex-skill -->
+        <article class="app-card" data-reveal style="--rd:80ms">
+          <div class="card-top">
+            <div class="card-brand">
+              <div class="card-logo"><img src="assets/logos/yt-codex.png" alt="youtube-agent-codex-skill logo"></div>
+              <div>
+                <h3 class="card-title">youtube-agent-codex-skill</h3>
+                <p class="card-sub">OpenAI Codex Pack · 11 YouTube Skills</p>
+              </div>
             </div>
+            <span class="ver-pill">11 Skills · MIT</span>
+          </div>
+
+          <div class="card-nums">
+            <div class="num-cell"><span class="num-val">11</span><span class="num-lbl">Codex Skills</span></div>
+            <div class="num-cell"><span class="num-val">6</span><span class="num-lbl">Python CLIs</span></div>
+            <div class="num-cell"><span class="num-val">21</span><span class="num-lbl">Hook Formulas</span></div>
+          </div>
+
+          <ul class="feat-list">
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Scored hooks &amp; scripts (<strong>$yt-script</strong>), plus title + thumbnail linter (<strong>$yt-package</strong>)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Transcript cut list (<strong>$yt-edit</strong>), valid chapters (<strong>$yt-chapters</strong>) &amp; Shorts cutter</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Retention CSV leak reader (<strong>$yt-retention</strong>), niche viral ranker &amp; channel audit</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Native Codex <strong>openai.yaml</strong> metadata, UTF-8 Windows tools &amp; 1-click installer</span></li>
+          </ul>
+
+          <div class="card-actions">
+            <a class="btn btn-solid btn-sm" href="https://github.com/LevXDev/youtube-agent-codex-skill" target="_blank" rel="noopener">View Skills on GitHub ↗</a>
           </div>
         </article>
       </div>
@@ -2321,7 +2349,7 @@
             <span>Follow on GitHub</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </a>
-          <a class="btn btn-ghost" href="#apps">Browse All 5 Apps</a>
+          <a class="btn btn-ghost" href="#apps">Browse All 6 Projects</a>
         </div>
       </div>
     </div>
@@ -2345,6 +2373,7 @@
         <a href="https://github.com/LevXDev/levser-cast" target="_blank" rel="noopener">LevserCast</a>
         <a href="https://github.com/LevXDev/levroid-cast" target="_blank" rel="noopener">Levroid Cast</a>
         <a href="https://github.com/LevXDev/codex-auto-handover" target="_blank" rel="noopener">codex-auto-handover</a>
+        <a href="https://github.com/LevXDev/youtube-agent-codex-skill" target="_blank" rel="noopener">YouTube Codex</a>
       </nav>
     </div>
   </footer>
@@ -2697,7 +2726,7 @@
           '7.8 MB idle. No excuses.',
           'Zero Electron. Pure Rust.',
           '120 FPS NVENC. Clean cut.',
-          '5 open-source apps by @LevXDev.'
+          '6 open-source projects by @LevXDev.'
         ];
         let qi = 0, hideTimer = 0;
         const speak = () => {
