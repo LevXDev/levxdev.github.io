@@ -2606,9 +2606,9 @@
         </div>
 
         <div class="scene-dock appear appear--soft" style="--d:1.28s" role="group" aria-label="Interactive 3D WebGL stage controls">
-          <span class="scene-dock-label"><span class="scene-live-dot" aria-hidden="true"></span>Spiral 3D</span>
-          <button class="mood-btn is-active" type="button" data-mood="astra">Astra</button>
-          <button class="mood-btn" type="button" data-mood="emerald">Emerald</button>
+          <span class="scene-dock-label"><span class="scene-live-dot" aria-hidden="true"></span>Levi 3D</span>
+          <button class="mood-btn is-active" type="button" data-mood="levi">Levi</button>
+          <button class="mood-btn" type="button" data-mood="astra">Astra</button>
           <button class="mood-btn" type="button" data-mood="chrome">Chrome</button>
           <button class="mood-btn mood-btn--pulse" id="webgl-pulse-btn" type="button">Pulse</button>
         </div>
@@ -3955,10 +3955,10 @@
         { tag: 'NAV', title: 'Jump to About LevXDev', sub: 'Systems philosophy & GitHub profile', key: '#about', run: () => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }) },
         { tag: 'APP', title: 'Open codex-auto-handover on GitHub', sub: '5% quota-guard handover skill for OpenAI Codex CLI', key: 'GITHUB', run: () => window.open('https://github.com/LevXDev/codex-auto-handover', '_blank') },
         { tag: 'APP', title: 'Open youtube-agent-codex-skill on GitHub', sub: '11 YouTube channel skills + 6 Python CLIs for Codex', key: 'GITHUB', run: () => window.open('https://github.com/LevXDev/youtube-agent-codex-skill', '_blank') },
-        { tag: 'CLI', title: '3D Stage: Switch to Astra Star Spiral', sub: 'WebGL2 Three.js r188 · White Hero Stars + Warm Copper/Blue Stardust', key: '3D', run: () => { setSceneMood('astra'); showToast('3D Stage: Astra Star Spiral active'); } },
-        { tag: 'CLI', title: '3D Stage: Switch to Emerald Spiral', sub: 'WebGL2 Three.js r188 · LevXDev Emerald-Mint Starlight', key: '3D', run: () => { setSceneMood('emerald'); showToast('3D Stage: Emerald Spiral active'); } },
-        { tag: 'CLI', title: '3D Stage: Switch to Chrome Spiral', sub: 'WebGL2 Three.js r188 · Ice-Blue & Diamond Silver Stars', key: '3D', run: () => { setSceneMood('chrome'); showToast('3D Stage: Chrome Spiral active'); } },
-        { tag: 'CLI', title: '3D Stage: Trigger Starlight Shockwave Pulse', sub: 'Ripple glowing radial wave along all spiral galaxy arms', key: 'PULSE', run: () => { window.__levWebGL?.pulse(1.35); showToast('Starlight Pulse triggered'); } }
+        { tag: 'CLI', title: '3D Stage: Switch to Levi Star Constellation', sub: 'WebGL2 Three.js r188 · 3,886 Interactive Levi Stars (Emerald + Gold)', key: '3D', run: () => { setSceneMood('levi'); showToast('3D Stage: Levi Star Constellation active'); } },
+        { tag: 'CLI', title: '3D Stage: Switch to Astra Cosmic Palette', sub: 'WebGL2 Three.js r188 · White Hero Stars + Warm Copper/Blue Stardust', key: '3D', run: () => { setSceneMood('astra'); showToast('3D Stage: Astra Palette active'); } },
+        { tag: 'CLI', title: '3D Stage: Switch to Chrome Hologram', sub: 'WebGL2 Three.js r188 · Ice-Blue & Diamond Silver Stars', key: '3D', run: () => { setSceneMood('chrome'); showToast('3D Stage: Chrome Hologram active'); } },
+        { tag: 'CLI', title: '3D Stage: Scatter & Reform Levi Stars', sub: 'Supernova 3D scatter burst + magnetic spring re-assembly', key: 'PULSE', run: () => { window.__levWebGL?.pulse(1.35); showToast('Levi 3D scatter & reform triggered'); } }
       ];
 
       let cmdFiltered = CMD_ITEMS.slice(), cmdSel = 0;
