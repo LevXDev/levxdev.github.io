@@ -309,6 +309,157 @@ function initWebGLStage() {
   const starMesh = new THREE.Points(starGeo, starMat);
   leviRig.add(starMesh);
 
+  // ==================== MENGTO POINTER-TRAIL-EMITTER (CAMERA-ANCHORED DISTANCE RIBBON) ====================
+  // Emits cosmic emerald/white motes by distance traveled (constant spacing at crawl or flick),
+  // parented directly to the camera so it stays pinned under the cursor during scroll & rig drift.
+  scene.add(camera);
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const TRAIL_D = 3.4;
+  const TRAIL_N = isMobile ? 80 : 185;
+  const TRAIL_STEP = 0.032;
+  const trailPos = new Float32Array(TRAIL_N * 3);
+  const trailVel = new Float32Array(TRAIL_N * 3);
+  const trailLife = new Float32Array(TRAIL_N);
+  const trailMaxLife = new Float32Array(TRAIL_N);
+  const trailSize = new Float32Array(TRAIL_N);
+  const trailPhase = new Float32Array(TRAIL_N);
+  const trailTone = new Float32Array(TRAIL_N);
+
+  for (let i = 0; i < TRAIL_N; i++) {
+    trailPos[i * 3 + 2] = -999;
+    trailLife[i] = 1.0;
+    trailMaxLife[i] = 1.0;
+    trailSize[i] = 0.0;
+    trailPhase[i] = rand() * Math.PI * 2;
+    trailTone[i] = rand();
+  }
+
+  const trailGeo = new THREE.BufferGeometry();
+  const trailPosAttr = new THREE.BufferAttribute(trailPos, 3);
+  trailPosAttr.setUsage(THREE.DynamicDrawUsage);
+  const trailLifeAttr = new THREE.BufferAttribute(trailLife, 1);
+  trailLifeAttr.setUsage(THREE.DynamicDrawUsage);
+  const trailSizeAttr = new THREE.BufferAttribute(trailSize, 1);
+  trailSizeAttr.setUsage(THREE.DynamicDrawUsage);
+  trailGeo.setAttribute('position', trailPosAttr);
+  trailGeo.setAttribute('aLife', trailLifeAttr);
+  trailGeo.setAttribute('aSize', trailSizeAttr);
+  trailGeo.setAttribute('aTone', new THREE.BufferAttribute(trailTone, 1));
+
+  const trailUniforms = {
+    uPixelRatio: { value: maxDpr },
+    uAccent: { value: MOODS.levi.dustCool.clone() },
+    uWarm: { value: MOODS.levi.dustWarm.clone() },
+  };
+
+  const trailMat = new THREE.ShaderMaterial({
+    uniforms: trailUniforms,
+    transparent: true,
+    depthTest: false,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
+    vertexShader: /* glsl */ `
+      attribute float aLife;
+      attribute float aSize;
+      attribute float aTone;
+
+      uniform float uPixelRatio;
+
+      varying float vAlpha;
+      varying float vTone;
+
+      void main() {
+        float u = clamp(aLife, 0.0, 1.0);
+        float fadeIn = smoothstep(0.0, 0.12, u);
+        float fadeOut = 1.0 - smoothstep(0.22, 1.0, u);
+        vAlpha = fadeIn * fadeOut * 0.85;
+        vTone = aTone;
+
+        vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
+        gl_Position = projectionMatrix * mvPos;
+        float px = aSize * (1.0 + 0.55 * u) * uPixelRatio;
+        gl_PointSize = clamp(px, 0.0, 14.0 * uPixelRatio);
+      }
+    `,
+    fragmentShader: /* glsl */ `
+      uniform vec3 uAccent;
+      uniform vec3 uWarm;
+
+      varying float vAlpha;
+      varying float vTone;
+
+      void main() {
+        if (vAlpha < 0.008) discard;
+        float d = length(gl_PointCoord - vec2(0.5));
+        if (d > 0.5) discard;
+        float core = exp(-d * d * 28.0);
+        float halo = pow(max(0.0, 1.0 - d * 2.0), 2.3);
+        vec3 col = mix(uAccent, vec3(1.0), core * 0.65);
+        col = mix(col, uWarm, smoothstep(0.72, 1.0, vTone) * 0.45);
+        float a = clamp((core * 0.92 + halo * 0.36) * vAlpha, 0.0, 1.0);
+        gl_FragColor = vec4(col * (1.1 + core * 0.5), a);
+      }
+    `,
+  });
+
+  const trailMesh = new THREE.Points(trailGeo, trailMat);
+  trailMesh.renderOrder = 4;
+  trailMesh.frustumCulled = false;
+  camera.add(trailMesh);
+
+  const emitter = {
+    x: 0,
+    y: 0,
+    lx: 0,
+    ly: 0,
+    acc: 0,
+    idx: 0,
+    idleAcc: 0,
+    seeded: false,
+  };
+
+  const spawnTrailMote = (sx, sy, dirX, dirY, isIdle) => {
+    // Take ring-buffer slot BEFORE advancing (MengTo pointer-trail-emitter invariant)
+    const i = emitter.idx;
+    emitter.idx = (i + 1) % TRAIL_N;
+    const i3 = i * 3;
+    const hh = Math.tan((camera.fov * Math.PI) / 360) * TRAIL_D;
+    const scatter = hh * 0.065;
+    trailPos[i3] = sx + (rand() - 0.5) * scatter;
+    trailPos[i3 + 1] = sy + (rand() - 0.5) * scatter;
+    trailPos[i3 + 2] = -TRAIL_D + (rand() - 0.5) * 0.38;
+
+    const latX = -dirY;
+    const latY = dirX;
+    const latKick = (rand() - 0.5) * 0.28;
+    trailVel[i3] = -dirX * 0.08 + latX * latKick;
+    trailVel[i3 + 1] = -dirY * 0.08 + latY * latKick + 0.03;
+    trailVel[i3 + 2] = (rand() - 0.5) * 0.06;
+
+    trailLife[i] = 0.001;
+    trailMaxLife[i] = isIdle ? (1.9 + rand() * 1.1) : (1.15 + rand() * 1.15);
+    trailSize[i] = isIdle ? (2.2 + rand() * 2.4) : (2.6 + rand() * 3.8);
+    trailPhase[i] = rand() * Math.PI * 2;
+  };
+
+  // Seed a calm designed still arc for prefers-reduced-motion
+  const seedReducedTrail = () => {
+    const hh = Math.tan((camera.fov * Math.PI) / 360) * TRAIL_D;
+    const hw = hh * camera.aspect;
+    for (let k = 0; k < 28; k++) {
+      const f = k / 27;
+      const sx = (-0.52 + f * 1.04) * hw;
+      const sy = Math.sin(f * Math.PI) * hh * 0.18 - hh * 0.08;
+      spawnTrailMote(sx, sy, 1, 0, false);
+      const slot = (emitter.idx - 1 + TRAIL_N) % TRAIL_N;
+      trailLife[slot] = 0.18 + (1 - f) * 0.65;
+    }
+    trailPosAttr.needsUpdate = true;
+    trailLifeAttr.needsUpdate = true;
+    trailSizeAttr.needsUpdate = true;
+  };
+  if (reducedMotion) seedReducedTrail();
+
   // ==================== INTERACTION & SPRING PHYSICS STATE (ZERO ALLOCATIONS) ====================
   let currentMood = 'levi';
   let targetMood = MOODS.levi;
@@ -400,6 +551,7 @@ function initWebGLStage() {
     renderer.setPixelRatio(maxDpr);
     renderer.setSize(w, h, false);
     starUniforms.uPixelRatio.value = maxDpr;
+    trailUniforms.uPixelRatio.value = maxDpr;
     starUniforms.uSizeScale.value = narrow ? 0.76 : 1.0;
     camera.aspect = w / h;
     camera.fov = narrow ? 54 : 44;
@@ -422,6 +574,8 @@ function initWebGLStage() {
     starUniforms.uStarWhite.value.copy(targetMood.starWhite);
     starUniforms.uDustWarm.value.copy(targetMood.dustWarm);
     starUniforms.uDustCool.value.copy(targetMood.dustCool);
+    trailUniforms.uAccent.value.copy(targetMood.dustCool);
+    trailUniforms.uWarm.value.copy(targetMood.dustWarm);
   };
 
   const setMood = (name) => {
@@ -447,6 +601,8 @@ function initWebGLStage() {
     starUniforms.uStarWhite.value.lerp(targetMood.starWhite, colorLerp);
     starUniforms.uDustWarm.value.lerp(targetMood.dustWarm, colorLerp);
     starUniforms.uDustCool.value.lerp(targetMood.dustCool, colorLerp);
+    trailUniforms.uAccent.value.lerp(targetMood.dustCool, colorLerp);
+    trailUniforms.uWarm.value.lerp(targetMood.dustWarm, colorLerp);
 
     // Critically damped scroll & pointer interpolation
     const damp = dt > 0 ? 1 - Math.exp(-6.8 * dt) : 1;
@@ -613,6 +769,78 @@ function initWebGLStage() {
     engAttr.needsUpdate = true;
     starUniforms.uTime.value = elapsed;
 
+    // ==================== UPDATE DISTANCE-SPACED 3D POINTER TRAIL ====================
+    if (canHover && !reducedMotion && stepDt > 0) {
+      const hh = Math.tan((camera.fov * Math.PI) / 360) * TRAIL_D;
+      const targetEx = pointerTargetX * hh * camera.aspect;
+      const targetEy = pointerTargetY * hh;
+      if (pointerActiveTarget > 0.5) {
+        if (!emitter.seeded) {
+          emitter.x = targetEx;
+          emitter.y = targetEy;
+          emitter.lx = targetEx;
+          emitter.ly = targetEy;
+          emitter.seeded = true;
+        } else {
+          const eDamp = 1 - Math.exp(-16.0 * stepDt);
+          emitter.x += (targetEx - emitter.x) * eDamp;
+          emitter.y += (targetEy - emitter.y) * eDamp;
+          const dx = emitter.x - emitter.lx;
+          const dy = emitter.y - emitter.ly;
+          const moved = Math.hypot(dx, dy);
+          if (moved > 1e-5) {
+            emitter.acc += Math.min(moved, TRAIL_STEP * 14);
+            const invM = 1 / moved;
+            const dirX = dx * invM;
+            const dirY = dy * invM;
+            let guard = 0;
+            while (emitter.acc >= TRAIL_STEP && guard < 14) {
+              emitter.acc -= TRAIL_STEP;
+              guard++;
+              const segT = Math.min(1, (guard * TRAIL_STEP) / moved);
+              spawnTrailMote(emitter.lx + dx * segT, emitter.ly + dy * segT, dirX, dirY, false);
+            }
+            emitter.lx = emitter.x;
+            emitter.ly = emitter.y;
+          }
+          // Subtle idle breath every 0.42s when resting
+          emitter.idleAcc += stepDt;
+          if (emitter.idleAcc >= 0.42) {
+            emitter.idleAcc = 0;
+            spawnTrailMote(emitter.x, emitter.y, 0, 1, true);
+          }
+        }
+      } else {
+        emitter.seeded = false;
+        emitter.acc = 0;
+      }
+
+      const coastDamp = Math.max(0.85, 1 - 0.52 * stepDt);
+      for (let i = 0; i < TRAIL_N; i++) {
+        const life = trailLife[i];
+        if (life >= 1.0) continue;
+        const nextLife = life + stepDt / trailMaxLife[i];
+        trailLife[i] = nextLife;
+        if (nextLife >= 1.0) {
+          trailSize[i] = 0;
+          continue;
+        }
+        const i3 = i * 3;
+        const ph = trailPhase[i];
+        const curlX = Math.sin(elapsed * 1.3 + ph) * 0.14;
+        const curlY = Math.cos(elapsed * 1.1 + ph * 1.7) * 0.12;
+        trailVel[i3] = trailVel[i3] * coastDamp + curlX * stepDt;
+        trailVel[i3 + 1] = trailVel[i3 + 1] * coastDamp + (0.024 + curlY) * stepDt;
+        trailVel[i3 + 2] *= coastDamp;
+        trailPos[i3] += trailVel[i3] * stepDt;
+        trailPos[i3 + 1] += trailVel[i3 + 1] * stepDt;
+        trailPos[i3 + 2] += trailVel[i3 + 2] * stepDt;
+      }
+      trailPosAttr.needsUpdate = true;
+      trailLifeAttr.needsUpdate = true;
+      trailSizeAttr.needsUpdate = true;
+    }
+
     renderer.render(scene, camera);
   };
 
@@ -635,6 +863,7 @@ function initWebGLStage() {
         maxDpr = 1;
         renderer.setPixelRatio(1);
         starUniforms.uPixelRatio.value = 1;
+        trailUniforms.uPixelRatio.value = 1;
       }
     }
 
@@ -712,6 +941,8 @@ function initWebGLStage() {
 
     starGeo.dispose();
     starMat.dispose();
+    trailGeo.dispose();
+    trailMat.dispose();
     renderer.dispose();
   };
 
