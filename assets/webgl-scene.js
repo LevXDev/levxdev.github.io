@@ -2,33 +2,33 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 /**
- * LevXDev WebGL Pro Max Interactive 3D Stage
- * Path A: Three.js r188 WebGL2 + Procedural GLSL Shaders + Studio PMREM IBL
+ * LevXDev WebGL Pro Max — High-Density Interactive 3D Particle Sculpture
+ * Path A: Three.js r188 WebGL2 + GPU GLSL Particle Morphing + Studio PMREM IBL
  * Calibration: CINEMA_LEVEL=3 | SHADER_COMPLEXITY=3 | FPS_FLOOR=60
  */
 
 const MOODS = {
   emerald: {
     bg: new THREE.Color(0x020405),
-    coreA: new THREE.Color(0x040b0a),
-    coreB: new THREE.Color(0x0e4f3f),
-    rim: new THREE.Color(0x34d399),
-    wire: new THREE.Color(0x6ee7b7),
+    coreA: new THREE.Color(0x059669),
+    coreB: new THREE.Color(0x34d399),
+    coreHot: new THREE.Color(0xd1fae5),
     ring: new THREE.Color(0x34d399),
-    grid: new THREE.Color(0x10b981),
+    gridA: new THREE.Color(0x065f46),
+    gridB: new THREE.Color(0x34d399),
     lightRim: new THREE.Color(0x34d399),
     lightBounce: new THREE.Color(0x10b981),
     particleA: new THREE.Color(0x34d399),
-    particleB: new THREE.Color(0xe2f7ef),
+    particleB: new THREE.Color(0xe6fff5),
   },
   chrome: {
     bg: new THREE.Color(0x020307),
-    coreA: new THREE.Color(0x070a12),
-    coreB: new THREE.Color(0x283c5e),
-    rim: new THREE.Color(0x93c5fd),
-    wire: new THREE.Color(0xdbeafe),
+    coreA: new THREE.Color(0x2563eb),
+    coreB: new THREE.Color(0x93c5fd),
+    coreHot: new THREE.Color(0xf0f9ff),
     ring: new THREE.Color(0xbae6fd),
-    grid: new THREE.Color(0x60a5fa),
+    gridA: new THREE.Color(0x1e3a8a),
+    gridB: new THREE.Color(0x93c5fd),
     lightRim: new THREE.Color(0x93c5fd),
     lightBounce: new THREE.Color(0x3b82f6),
     particleA: new THREE.Color(0x93c5fd),
@@ -36,12 +36,12 @@ const MOODS = {
   },
   obsidian: {
     bg: new THREE.Color(0x020203),
-    coreA: new THREE.Color(0x050506),
-    coreB: new THREE.Color(0x26262a),
-    rim: new THREE.Color(0xf4f4f5),
-    wire: new THREE.Color(0xd4d4d8),
-    ring: new THREE.Color(0xe4e4e7),
-    grid: new THREE.Color(0xa1a1aa),
+    coreA: new THREE.Color(0x52525b),
+    coreB: new THREE.Color(0xe4e4e7),
+    coreHot: new THREE.Color(0xffffff),
+    ring: new THREE.Color(0xf4f4f5),
+    gridA: new THREE.Color(0x3f3f46),
+    gridB: new THREE.Color(0xd4d4d8),
     lightRim: new THREE.Color(0xe4e4e7),
     lightBounce: new THREE.Color(0x71717a),
     particleA: new THREE.Color(0xd4d4d8),
@@ -81,7 +81,7 @@ function initWebGLStage() {
   const scene = new THREE.Scene();
   const activeBg = MOODS.emerald.bg.clone();
   scene.background = activeBg;
-  const sceneFog = new THREE.FogExp2(activeBg.getHex(), 0.052);
+  const sceneFog = new THREE.FogExp2(activeBg.getHex(), 0.048);
   scene.fog = sceneFog;
 
   const camera = new THREE.PerspectiveCamera(
@@ -96,7 +96,7 @@ function initWebGLStage() {
   const roomEnv = new RoomEnvironment();
   const envRT = pmremGenerator.fromScene(roomEnv, 0.04);
   scene.environment = envRT.texture;
-  scene.environmentIntensity = 0.88;
+  scene.environmentIntensity = 0.9;
 
   // Directional Studio Key + Dynamic Accent Rim + Subtle Under-Bounce PointLight
   const keyLight = new THREE.DirectionalLight(0xfff4e6, 2.8);
@@ -114,11 +114,11 @@ function initWebGLStage() {
   // ==================== SCROLL-SCRUBBED CATMULL-ROM CAMERA SPLINE ====================
   const camCurve = new THREE.CatmullRomCurve3(
     [
-      new THREE.Vector3(0.0, 1.18, isMobile ? 9.1 : 7.55),
-      new THREE.Vector3(3.35, 1.62, isMobile ? 7.7 : 6.25),
-      new THREE.Vector3(-3.6, 0.82, isMobile ? 7.0 : 5.75),
-      new THREE.Vector3(2.25, 2.75, isMobile ? 6.5 : 5.15),
-      new THREE.Vector3(0.0, 0.68, isMobile ? 6.7 : 5.45),
+      new THREE.Vector3(0.0, 1.15, isMobile ? 9.1 : 7.55),
+      new THREE.Vector3(3.45, 1.58, isMobile ? 7.7 : 6.15),
+      new THREE.Vector3(-3.65, 0.85, isMobile ? 7.0 : 5.7),
+      new THREE.Vector3(2.2, 2.75, isMobile ? 6.5 : 5.1),
+      new THREE.Vector3(0.0, 0.65, isMobile ? 6.7 : 5.4),
     ],
     false,
     'catmullrom',
@@ -128,57 +128,152 @@ function initWebGLStage() {
   const lookCurve = new THREE.CatmullRomCurve3(
     [
       new THREE.Vector3(0.0, 0.16, 0.0),
-      new THREE.Vector3(-0.35, 0.18, 0.0),
+      new THREE.Vector3(-0.32, 0.18, 0.0),
       new THREE.Vector3(0.32, -0.14, 0.0),
-      new THREE.Vector3(0.0, -0.28, 0.0),
-      new THREE.Vector3(0.0, 0.18, 0.0),
+      new THREE.Vector3(0.0, -0.25, 0.0),
+      new THREE.Vector3(0.0, 0.16, 0.0),
     ],
     false,
     'catmullrom',
     0.5
   );
 
-  // ==================== HERO PROCEDURAL SCULPTURE RIG ====================
+  // ==================== HERO PROCEDURAL PARTICLE SCULPTURE RIG ====================
   const heroRig = new THREE.Group();
-  heroRig.position.set(0, isMobile ? 1.28 : 0.94, 0);
+  heroRig.position.set(0, isMobile ? 1.26 : 0.92, 0);
   scene.add(heroRig);
 
-  // 1) Inner Kinetic Obsidian-Emerald Fresnel Core (Custom GLSL ShaderMaterial)
-  const coreGeo = new THREE.IcosahedronGeometry(1.04, 4);
+  // 1) HIGH-DENSITY MORPHING 3D DOT SCULPTURE (1 DRAW CALL — 9,200 DESKTOP / 3,600 MOBILE)
+  const CORE_DOTS = isMobile ? 3600 : 9200;
+  const posSphere = new Float32Array(CORE_DOTS * 3);
+  const posTorus = new Float32Array(CORE_DOTS * 3);
+  const posHelix = new Float32Array(CORE_DOTS * 3);
+  const coreSeeds = new Float32Array(CORE_DOTS * 3);
+
+  const goldenAngle = Math.PI * (3 - Math.sqrt(5));
+  for (let i = 0; i < CORE_DOTS; i++) {
+    const frac = (i + 0.5) / CORE_DOTS;
+    const h = ((i * 0.61803398875) % 1);
+    const h2 = ((i * 0.38196601125 + 0.27) % 1);
+
+    // Target A (Hero): Concentric Fibonacci Crystal Sphere + Equatorial Energy Ribbon
+    const yS = 1 - 2 * frac;
+    const radAtY = Math.sqrt(Math.max(0, 1 - yS * yS));
+    const thetaS = goldenAngle * i;
+    // Layer 72% outer crisp shell, 20% inner core shell, 8% floating aura halo
+    const shellR = i % 13 === 0
+      ? 1.72 + h * 0.34
+      : (i % 5 === 0 ? 0.88 + h * 0.14 : 1.38 + Math.sin(thetaS * 6.0) * 0.055);
+    posSphere[i * 3] = Math.cos(thetaS) * radAtY * shellR;
+    posSphere[i * 3 + 1] = yS * shellR;
+    posSphere[i * 3 + 2] = Math.sin(thetaS) * radAtY * shellR;
+
+    // Target B (Mid-Scroll): Satisfying Swirling Torus Vortex
+    const uT = frac * Math.PI * 2 * 19.0;
+    const vT = h * Math.PI * 2;
+    const majorR = 1.65;
+    const minorR = 0.44 + 0.16 * Math.sin(uT * 0.35);
+    posTorus[i * 3] = (majorR + minorR * Math.cos(vT)) * Math.cos(uT);
+    posTorus[i * 3 + 1] = minorR * Math.sin(vT) * 1.15;
+    posTorus[i * 3 + 2] = (majorR + minorR * Math.cos(vT)) * Math.sin(uT);
+
+    // Target C (Lower-Scroll): Double-Strand Galaxy / DNA Vortex Disc
+    const arm = i % 3;
+    const armAngle = frac * Math.PI * 10.0 + (arm * Math.PI * 2) / 3;
+    const discR = 0.42 + Math.pow(frac, 0.72) * 2.25;
+    const spread = (h2 - 0.5) * 0.36;
+    posHelix[i * 3] = Math.cos(armAngle) * discR + spread * 0.4;
+    posHelix[i * 3 + 1] = Math.sin(discR * 2.2) * 0.38 + spread;
+    posHelix[i * 3 + 2] = Math.sin(armAngle) * discR + (h - 0.5) * 0.25;
+
+    // Seeds: x = phase, y = size weight, z = hot-sparkle flag
+    coreSeeds[i * 3] = h;
+    coreSeeds[i * 3 + 1] = 0.65 + h2 * 1.35;
+    coreSeeds[i * 3 + 2] = i % 9 === 0 ? 1.0 : (i % 3 === 0 ? 0.45 : 0.0);
+  }
+
+  const coreDotsGeo = new THREE.BufferGeometry();
+  coreDotsGeo.setAttribute('position', new THREE.BufferAttribute(posSphere, 3));
+  coreDotsGeo.setAttribute('aTorus', new THREE.BufferAttribute(posTorus, 3));
+  coreDotsGeo.setAttribute('aHelix', new THREE.BufferAttribute(posHelix, 3));
+  coreDotsGeo.setAttribute('aSeed', new THREE.BufferAttribute(coreSeeds, 3));
+
   const coreUniforms = {
     uTime: { value: 0 },
+    uScroll: { value: 0 },
     uShock: { value: 0 },
     uMouseVel: { value: 0 },
+    uMouse3D: { value: new THREE.Vector3(99, 99, 0) },
+    uMouseActive: { value: 0 },
+    uPixelRatio: { value: maxDpr },
     uColorA: { value: MOODS.emerald.coreA.clone() },
     uColorB: { value: MOODS.emerald.coreB.clone() },
-    uRimColor: { value: MOODS.emerald.rim.clone() },
+    uColorHot: { value: MOODS.emerald.coreHot.clone() },
   };
 
-  const coreMat = new THREE.ShaderMaterial({
+  const coreDotsMat = new THREE.ShaderMaterial({
     uniforms: coreUniforms,
+    transparent: true,
+    depthWrite: false,
+    blending: THREE.AdditiveBlending,
     vertexShader: /* glsl */ `
+      attribute vec3 aTorus;
+      attribute vec3 aHelix;
+      attribute vec3 aSeed;
+
       uniform float uTime;
+      uniform float uScroll;
       uniform float uShock;
       uniform float uMouseVel;
-      varying vec3 vNormalW;
-      varying vec3 vPosW;
-      varying float vDisp;
+      uniform vec3 uMouse3D;
+      uniform float uMouseActive;
+      uniform float uPixelRatio;
 
-      float waveField(vec3 p, float t) {
-        float w1 = sin(p.x * 2.8 + t * 1.15) * cos(p.y * 2.6 - t * 0.95) * sin(p.z * 2.7 + t * 0.8);
-        float w2 = sin(p.x * 5.4 - t * 1.7 + p.y * 4.2) * 0.42;
-        return w1 * 0.68 + w2 * 0.32;
-      }
+      varying float vMix;
+      varying float vSpark;
+      varying float vHoverGlow;
+      varying float vDepth;
 
       void main() {
-        float n = waveField(position, uTime);
-        float amp = 0.105 + uShock * 0.16 + min(uMouseVel, 1.5) * 0.032;
-        vec3 displaced = position + normal * (n * amp);
-        vDisp = n;
-        vec4 worldPos = modelMatrix * vec4(displaced, 1.0);
-        vPosW = worldPos.xyz;
-        vNormalW = normalize(mat3(modelMatrix) * normal);
-        gl_Position = projectionMatrix * viewMatrix * worldPos;
+        // Smooth 3-stage scroll morph: Fibonacci Sphere -> Torus Vortex -> Galaxy Disc
+        float m1 = smoothstep(0.08, 0.48, uScroll);
+        float m2 = smoothstep(0.55, 0.94, uScroll);
+        vec3 basePos = mix(position, aTorus, m1);
+        basePos = mix(basePos, aHelix, m2);
+
+        // Organic harmonic breathing wave traveling across the dot surface
+        float wave = sin(basePos.x * 2.6 + uTime * 1.35) * cos(basePos.y * 2.4 - uTime * 1.1) * sin(basePos.z * 2.5 + uTime * 0.9);
+        float pulseRing = sin(length(basePos) * 4.2 - uTime * 2.4 + aSeed.x * 3.0);
+        vec3 dir = normalize(basePos + vec3(0.0001));
+        vec3 pos = basePos + dir * (wave * 0.115 + pulseRing * 0.025);
+
+        // Satisfying spherical shockwave burst on click / Pulse
+        float shockRipple = sin(length(basePos) * 3.8 - uTime * 7.0) * 0.14 + 0.86;
+        pos += dir * (uShock * 0.92 * shockRipple * (0.65 + aSeed.x * 0.7));
+
+        // Tactile GPU mouse-hover parting + swirl vortex right around cursor!
+        vec3 toDot = pos - uMouse3D;
+        float distM = length(toDot);
+        float influence = smoothstep(1.95, 0.0, distM) * uMouseActive;
+        if (influence > 0.001) {
+          vec3 pushDir = normalize(toDot + vec3(0.0001));
+          vec3 swirl = normalize(cross(pushDir, vec3(0.0, 0.0, 1.0)) + vec3(0.0001));
+          float boost = 0.58 + min(uMouseVel, 1.8) * 0.34;
+          pos += pushDir * (influence * influence * boost);
+          pos += swirl * (influence * 0.28 * sin(uTime * 3.0 + aSeed.x * 6.28));
+        }
+
+        vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
+        gl_Position = projectionMatrix * mvPos;
+
+        float baseSize = (10.5 + aSeed.y * 12.5 + aSeed.z * 9.0) * uPixelRatio;
+        float sizeBoost = 1.0 + influence * 0.65 + uShock * 0.42;
+        gl_PointSize = clamp((baseSize * sizeBoost) / max(-mvPos.z, 1.4), 1.6, 18.0);
+
+        vMix = clamp(0.5 + wave * 0.5 + aSeed.x * 0.25, 0.0, 1.0);
+        vSpark = aSeed.z;
+        vHoverGlow = influence;
+        vDepth = clamp((-mvPos.z - 2.5) / 10.0, 0.0, 1.0);
       }
     `,
     fragmentShader: /* glsl */ `
@@ -186,127 +281,155 @@ function initWebGLStage() {
       uniform float uShock;
       uniform vec3 uColorA;
       uniform vec3 uColorB;
-      uniform vec3 uRimColor;
-      varying vec3 vNormalW;
-      varying vec3 vPosW;
-      varying float vDisp;
+      uniform vec3 uColorHot;
+
+      varying float vMix;
+      varying float vSpark;
+      varying float vHoverGlow;
+      varying float vDepth;
 
       void main() {
-        vec3 N = normalize(vNormalW);
-        vec3 V = normalize(cameraPosition - vPosW);
-        float ndotv = clamp(dot(N, V), 0.0, 1.0);
-        float fresnel = pow(1.0 - ndotv, 2.55);
+        float d = length(gl_PointCoord - vec2(0.5));
+        if (d > 0.5) discard;
 
-        // Directional studio specular highlight
-        vec3 L1 = normalize(vec3(5.5, 7.5, 6.2));
-        vec3 H1 = normalize(L1 + V);
-        float spec = pow(max(dot(N, H1), 0.0), 42.0);
+        // Razor-crisp bright pinpoint core + soft luminous halo
+        float core = smoothstep(0.5, 0.08, d);
+        float pinpoint = pow(max(0.0, 1.0 - d * 2.0), 3.4);
 
-        // Subtle thin-film iridescence along view angle
-        vec3 irid = 0.5 + 0.5 * cos(6.28318 * (ndotv * 0.72 + vDisp * 0.25 + vec3(0.0, 0.22, 0.45) + uTime * 0.06));
-        vec3 base = mix(uColorA, uColorB, smoothstep(-0.55, 0.65, vDisp) * 0.82 + 0.18);
-        vec3 col = base + irid * fresnel * 0.26 + uRimColor * (fresnel * (1.25 + uShock * 1.15));
-        col += vec3(0.95, 0.98, 1.0) * spec * 0.55;
+        vec3 col = mix(uColorA, uColorB, vMix);
+        col = mix(col, uColorHot, clamp(vSpark * 0.55 + pinpoint * 0.52 + vHoverGlow * 0.72 + uShock * 0.38, 0.0, 1.0));
 
-        // Subtle energy contour pulse
-        float contour = smoothstep(0.90, 0.98, abs(sin((vDisp * 8.0 - uTime * 1.4))));
-        col += uRimColor * contour * (0.28 + uShock * 0.55);
-
-        gl_FragColor = vec4(col, 1.0);
+        float alpha = (core * 0.68 + pinpoint * 0.55) * mix(1.0, 0.42, vDepth);
+        gl_FragColor = vec4(col * (1.05 + vHoverGlow * 0.65 + uShock * 0.4), clamp(alpha, 0.0, 0.96));
       }
     `,
   });
-  const coreMesh = new THREE.Mesh(coreGeo, coreMat);
-  heroRig.add(coreMesh);
 
-  // 2) Outer Refractive Crystal Geodesic Cage (MeshPhysicalMaterial + Crisp Edge Wireframe)
-  const cageGeo = new THREE.IcosahedronGeometry(1.44, 0);
-  const cageMat = new THREE.MeshPhysicalMaterial({
-    color: 0xffffff,
-    metalness: 0.06,
-    roughness: 0.09,
-    transmission: 0.78,
-    thickness: 1.25,
-    ior: 1.52,
-    iridescence: 0.88,
-    iridescenceIOR: 1.35,
-    clearcoat: 1.0,
-    clearcoatRoughness: 0.08,
-    transparent: true,
-    opacity: 0.48,
-    depthWrite: false,
-  });
-  const cageMesh = new THREE.Mesh(cageGeo, cageMat);
-  heroRig.add(cageMesh);
+  const coreDotsMesh = new THREE.Points(coreDotsGeo, coreDotsMat);
+  heroRig.add(coreDotsMesh);
 
-  const cageEdgesGeo = new THREE.EdgesGeometry(cageGeo);
-  const cageEdgesMat = new THREE.LineBasicMaterial({
-    color: MOODS.emerald.wire.clone(),
-    transparent: true,
-    opacity: 0.34,
-  });
-  const cageEdges = new THREE.LineSegments(cageEdgesGeo, cageEdgesMat);
-  cageMesh.add(cageEdges);
+  // 2) PRECISION DOTTED ORBITAL RINGS (1 DRAW CALL — 2,800 DESKTOP / 1,200 MOBILE)
+  const RING_DOTS = isMobile ? 1200 : 2800;
+  const ringPositions = new Float32Array(RING_DOTS * 3);
+  const ringMeta = new Float32Array(RING_DOTS * 3); // x = angle, y = ringIndex, z = size
 
-  // 3) Twin Machined Anodized Titanium Gyroscopic Rings + GLSL Telemetry Scan Halo
-  const metalMat = new THREE.MeshStandardMaterial({
-    color: 0xcbd5e1,
-    metalness: 0.95,
-    roughness: 0.19,
-  });
+  const ringSpecs = [
+    { r: 1.96, tiltX: Math.PI * 0.36, tiltY: 0.22, spread: 0.045 },
+    { r: 2.34, tiltX: -Math.PI * 0.28, tiltY: -0.4, spread: 0.055 },
+    { r: 2.68, tiltX: Math.PI * 0.46, tiltY: -0.14, spread: 0.038 },
+  ];
+  const ringEuler = new THREE.Euler();
+  const ringVec = new THREE.Vector3();
 
-  const ringInnerGeo = new THREE.TorusGeometry(1.94, 0.032, 18, 96);
-  const ringInner = new THREE.Mesh(ringInnerGeo, metalMat);
-  ringInner.rotation.set(Math.PI * 0.36, 0.24, 0);
-  heroRig.add(ringInner);
+  for (let i = 0; i < RING_DOTS; i++) {
+    const rIdx = i % 3;
+    const spec = ringSpecs[rIdx];
+    const t = Math.floor(i / 3) / Math.ceil(RING_DOTS / 3);
+    const angle = t * Math.PI * 2;
+    const jitterR = (((i * 0.7548776662) % 1) - 0.5) * spec.spread;
+    const jitterZ = (((i * 0.5698402909) % 1) - 0.5) * spec.spread * 0.8;
 
-  const ringOuterGeo = new THREE.TorusGeometry(2.44, 0.02, 16, 96);
-  const ringOuter = new THREE.Mesh(ringOuterGeo, metalMat);
-  ringOuter.rotation.set(-Math.PI * 0.28, -0.42, 0.3);
-  heroRig.add(ringOuter);
+    ringVec.set(
+      Math.cos(angle) * (spec.r + jitterR),
+      Math.sin(angle) * (spec.r + jitterR),
+      jitterZ
+    );
+    ringEuler.set(spec.tiltX, spec.tiltY, 0);
+    ringVec.applyEuler(ringEuler);
 
-  const haloGeo = new THREE.TorusGeometry(2.19, 0.011, 12, 96);
-  const haloUniforms = {
+    ringPositions[i * 3] = ringVec.x;
+    ringPositions[i * 3 + 1] = ringVec.y;
+    ringPositions[i * 3 + 2] = ringVec.z;
+
+    ringMeta[i * 3] = angle;
+    ringMeta[i * 3 + 1] = rIdx;
+    ringMeta[i * 3 + 2] = 0.75 + ((i * 0.61803398875) % 1) * 1.15;
+  }
+
+  const ringDotsGeo = new THREE.BufferGeometry();
+  ringDotsGeo.setAttribute('position', new THREE.BufferAttribute(ringPositions, 3));
+  ringDotsGeo.setAttribute('aMeta', new THREE.BufferAttribute(ringMeta, 3));
+
+  const ringDotsUniforms = {
     uTime: { value: 0 },
     uShock: { value: 0 },
+    uPixelRatio: { value: maxDpr },
     uColor: { value: MOODS.emerald.ring.clone() },
+    uColorHot: { value: MOODS.emerald.coreHot.clone() },
   };
-  const haloMat = new THREE.ShaderMaterial({
-    uniforms: haloUniforms,
+
+  const ringDotsMat = new THREE.ShaderMaterial({
+    uniforms: ringDotsUniforms,
     transparent: true,
     depthWrite: false,
     blending: THREE.AdditiveBlending,
     vertexShader: /* glsl */ `
-      varying vec2 vUv;
+      attribute vec3 aMeta;
+      uniform float uTime;
+      uniform float uShock;
+      uniform float uPixelRatio;
+      varying float vPulse;
+
       void main() {
-        vUv = uv;
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+        float dirSign = mod(aMeta.y, 2.0) < 0.5 ? 1.0 : -1.0;
+        float speed = 0.42 + aMeta.y * 0.14;
+        float spin = uTime * speed * dirSign;
+
+        // Subtle orbital spin around Y + shockwave radial bloom
+        float c = cos(spin * 0.35);
+        float s = sin(spin * 0.35);
+        vec3 p = position;
+        p.xz = mat2(c, -s, s, c) * p.xz;
+        p *= 1.0 + uShock * (0.14 + aMeta.y * 0.04);
+
+        vec4 mvPos = modelViewMatrix * vec4(p, 1.0);
+        gl_Position = projectionMatrix * mvPos;
+
+        // Traveling comet energy pulses racing around each dotted ring
+        float wave = pow(0.5 + 0.5 * sin(aMeta.x * 2.0 - uTime * (2.2 + aMeta.y * 0.6) * dirSign), 5.0);
+        vPulse = wave;
+
+        float sz = (9.0 + aMeta.z * 7.0 + wave * 11.0) * uPixelRatio;
+        gl_PointSize = clamp(sz / max(-mvPos.z, 1.5), 1.4, 15.0);
       }
     `,
     fragmentShader: /* glsl */ `
-      uniform float uTime;
       uniform float uShock;
       uniform vec3 uColor;
-      varying vec2 vUv;
+      uniform vec3 uColorHot;
+      varying float vPulse;
+
       void main() {
-        float arc1 = pow(0.5 + 0.5 * sin(vUv.x * 6.28318 - uTime * 2.1), 5.0);
-        float arc2 = pow(0.5 + 0.5 * sin(vUv.x * 6.28318 * 2.0 + uTime * 1.4), 7.0) * 0.55;
-        float glow = 0.22 + arc1 * 1.15 + arc2 + uShock * 0.85;
-        gl_FragColor = vec4(uColor * glow, clamp(glow * 0.78, 0.16, 1.0));
+        float d = length(gl_PointCoord - vec2(0.5));
+        if (d > 0.5) discard;
+        float dotSoft = pow(max(0.0, 1.0 - d * 2.0), 2.1);
+        vec3 col = mix(uColor, uColorHot, clamp(vPulse * 0.78 + uShock * 0.4, 0.0, 1.0));
+        float alpha = dotSoft * (0.38 + vPulse * 0.62 + uShock * 0.25);
+        gl_FragColor = vec4(col * (1.0 + vPulse * 0.55), clamp(alpha, 0.0, 0.98));
       }
     `,
   });
-  const haloMesh = new THREE.Mesh(haloGeo, haloMat);
-  haloMesh.rotation.set(Math.PI * 0.44, -0.18, 0.15);
-  heroRig.add(haloMesh);
+  const ringDotsMesh = new THREE.Points(ringDotsGeo, ringDotsMat);
+  heroRig.add(ringDotsMesh);
 
-  // ==================== INSTANCED ORBITAL SWARM WITH SPRING PHYSICS (1 DRAW CALL) ====================
-  const SWARM_COUNT = isMobile ? 36 : 72;
-  const shardGeo = new THREE.OctahedronGeometry(0.064, 0);
+  // 3) Hairline Brushed-Titanium Studio Gimbal Ring (PBR Specular Accent via RoomEnvironment IBL)
+  const metalMat = new THREE.MeshStandardMaterial({
+    color: 0xdbe2ec,
+    metalness: 0.95,
+    roughness: 0.16,
+  });
+  const gimbalGeo = new THREE.TorusGeometry(2.14, 0.012, 14, 110);
+  const gimbalRing = new THREE.Mesh(gimbalGeo, metalMat);
+  gimbalRing.rotation.set(Math.PI * 0.38, 0.18, 0);
+  heroRig.add(gimbalRing);
+
+  // 4) INSTANCED MICRO-CRYSTAL SWARM WITH SPRING PHYSICS (1 DRAW CALL — 120 DESKTOP / 52 MOBILE)
+  const SWARM_COUNT = isMobile ? 52 : 120;
+  const shardGeo = new THREE.OctahedronGeometry(0.042, 0);
   const shardMat = new THREE.MeshStandardMaterial({
     color: 0xffffff,
-    metalness: 0.88,
-    roughness: 0.22,
+    metalness: 0.9,
+    roughness: 0.2,
   });
   const swarmMesh = new THREE.InstancedMesh(shardGeo, shardMat, SWARM_COUNT);
   swarmMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
@@ -317,13 +440,13 @@ function initWebGLStage() {
 
   for (let i = 0; i < SWARM_COUNT; i++) {
     const t = i / SWARM_COUNT;
-    const radius = 2.05 + (i % 7) * 0.24 + Math.sin(i * 1.7) * 0.14;
-    const angle = t * Math.PI * 2 + (i % 3) * 0.4;
-    const incl = ((i % 9) - 4) * 0.24;
-    const speed = (0.16 + (i % 5) * 0.045) * (i % 2 === 0 ? 1 : -1);
-    const scale = 0.55 + (i % 4) * 0.28;
+    const radius = 1.88 + (i % 9) * 0.19 + Math.sin(i * 1.9) * 0.16;
+    const angle = t * Math.PI * 2 + (i % 5) * 0.32;
+    const incl = ((i % 11) - 5) * 0.22;
+    const speed = (0.14 + (i % 6) * 0.04) * (i % 2 === 0 ? 1 : -1);
+    const scale = 0.45 + (i % 4) * 0.24;
     const bx = Math.cos(angle) * radius;
-    const by = Math.sin(angle * 2.0) * Math.sin(incl) * 0.95;
+    const by = Math.sin(angle * 2.0) * Math.sin(incl) * 0.92;
     const bz = Math.sin(angle) * radius * Math.cos(incl);
 
     swarmData[i] = {
@@ -341,7 +464,7 @@ function initWebGLStage() {
       isAccent: i % 3 === 0,
     };
 
-    tmpColor.setHex(i % 3 === 0 ? 0x34d399 : 0xcbd5e1);
+    tmpColor.setHex(i % 3 === 0 ? 0x34d399 : 0xe2e8f0);
     swarmMesh.setColorAt(i, tmpColor);
 
     tmpObj.position.set(bx, by, bz);
@@ -352,99 +475,109 @@ function initWebGLStage() {
   if (swarmMesh.instanceColor) swarmMesh.instanceColor.needsUpdate = true;
   heroRig.add(swarmMesh);
 
-  // ==================== PROCEDURAL KINETIC HORIZON WAVE FIELD (1 DRAW CALL) ====================
-  const terrainSegs = isMobile ? 42 : 76;
-  const terrainGeo = new THREE.PlaneGeometry(36, 36, terrainSegs, terrainSegs);
-  terrainGeo.rotateX(-Math.PI * 0.5);
+  // 5) DOTTED TOPOGRAPHICAL WAVE OCEAN HORIZON (1 DRAW CALL — 6,400 DESKTOP / 1,764 MOBILE)
+  const WAVE_GRID = isMobile ? 42 : 80;
+  const WAVE_COUNT = WAVE_GRID * WAVE_GRID;
+  const wavePositions = new Float32Array(WAVE_COUNT * 3);
+  const waveSpan = 32;
+  let wi = 0;
+  for (let iz = 0; iz < WAVE_GRID; iz++) {
+    for (let ix = 0; ix < WAVE_GRID; ix++) {
+      const fx = (ix / (WAVE_GRID - 1) - 0.5) * waveSpan;
+      const fz = (iz / (WAVE_GRID - 1) - 0.5) * waveSpan;
+      wavePositions[wi * 3] = fx;
+      wavePositions[wi * 3 + 1] = 0;
+      wavePositions[wi * 3 + 2] = fz;
+      wi++;
+    }
+  }
 
-  const terrainUniforms = {
+  const waveGeo = new THREE.BufferGeometry();
+  waveGeo.setAttribute('position', new THREE.BufferAttribute(wavePositions, 3));
+
+  const waveUniforms = {
     uTime: { value: 0 },
     uScroll: { value: 0 },
     uShock: { value: 0 },
-    uGridColor: { value: MOODS.emerald.grid.clone() },
+    uPixelRatio: { value: maxDpr },
+    uColorA: { value: MOODS.emerald.gridA.clone() },
+    uColorB: { value: MOODS.emerald.gridB.clone() },
   };
 
-  const terrainMat = new THREE.ShaderMaterial({
-    uniforms: terrainUniforms,
+  const waveMat = new THREE.ShaderMaterial({
+    uniforms: waveUniforms,
     transparent: true,
     depthWrite: false,
-    side: THREE.DoubleSide,
+    blending: THREE.AdditiveBlending,
     vertexShader: /* glsl */ `
       uniform float uTime;
       uniform float uScroll;
       uniform float uShock;
-      varying vec3 vWorldPos;
+      uniform float uPixelRatio;
       varying float vElev;
-
-      float ridge(vec2 p, float t) {
-        float a = sin(p.x * 0.34 + t * 0.65) * cos(p.y * 0.30 - t * 0.48);
-        float b = sin((p.x * 0.18 - p.y * 0.24) + t * 0.42) * 0.65;
-        float r = length(p);
-        float shockWave = sin(r * 1.4 - t * 4.5) * exp(-r * 0.18) * uShock * 0.85;
-        return (a + b) * 0.56 + shockWave;
-      }
+      varying float vFade;
 
       void main() {
-        vec3 pos = position;
-        float e = ridge(pos.xz + vec2(0.0, uScroll * 4.5), uTime);
-        pos.y += e;
-        vElev = e;
-        vec4 wp = modelMatrix * vec4(pos, 1.0);
-        vWorldPos = wp.xyz;
-        gl_Position = projectionMatrix * viewMatrix * wp;
+        vec3 p = position;
+        vec2 q = p.xz + vec2(0.0, uScroll * 4.5);
+        float w1 = sin(q.x * 0.42 + uTime * 0.85) * cos(q.y * 0.36 - uTime * 0.62);
+        float w2 = sin((q.x * 0.24 - q.y * 0.28) + uTime * 0.55) * 0.58;
+        float r = length(p.xz);
+        float shockRing = sin(r * 1.45 - uTime * 5.2) * exp(-r * 0.16) * uShock * 1.05;
+        float elev = (w1 + w2) * 0.52 + shockRing;
+        p.y += elev;
+
+        vec4 mvPos = modelViewMatrix * vec4(p, 1.0);
+        gl_Position = projectionMatrix * mvPos;
+
+        vElev = clamp((elev + 0.85) / 1.7, 0.0, 1.0);
+        vFade = smoothstep(16.0, 2.2, r);
+        float sz = (8.5 + vElev * 9.5 + uShock * 4.0) * uPixelRatio;
+        gl_PointSize = clamp(sz / max(-mvPos.z, 1.8), 1.3, 12.0);
       }
     `,
     fragmentShader: /* glsl */ `
-      uniform vec3 uGridColor;
+      uniform vec3 uColorA;
+      uniform vec3 uColorB;
       uniform float uShock;
-      varying vec3 vWorldPos;
       varying float vElev;
+      varying float vFade;
 
       void main() {
-        // Crisp anti-aliased topographical grid + elevation contour lines
-        vec2 coord = vWorldPos.xz * 0.65;
-        vec2 grid = abs(fract(coord - 0.5) - 0.5) / max(fwidth(coord), vec2(0.001));
-        float line = 1.0 - min(min(grid.x, grid.y), 1.0);
-
-        float cVal = vElev * 4.2;
-        float contour = 1.0 - min(abs(fract(cVal - 0.5) - 0.5) / max(fwidth(cVal), 0.002), 1.0);
-
-        float dist = length(vWorldPos.xz);
-        float radialFade = smoothstep(17.5, 2.4, dist);
-        float intensity = (line * 0.46 + contour * 0.58) * radialFade;
-
-        vec3 col = mix(vec3(0.45, 0.52, 0.58), uGridColor, 0.75 + uShock * 0.25);
-        float alpha = clamp(intensity * (0.68 + uShock * 0.35), 0.0, 0.86);
+        float d = length(gl_PointCoord - vec2(0.5));
+        if (d > 0.5) discard;
+        float soft = pow(max(0.0, 1.0 - d * 2.0), 2.0);
+        vec3 col = mix(uColorA, uColorB, vElev);
+        float alpha = soft * vFade * (0.28 + vElev * 0.55 + uShock * 0.25);
         if (alpha < 0.01) discard;
-        gl_FragColor = vec4(col * (1.05 + contour * 0.52), alpha);
+        gl_FragColor = vec4(col * (1.0 + vElev * 0.45), clamp(alpha, 0.0, 0.88));
       }
     `,
   });
 
-  const terrainMesh = new THREE.Mesh(terrainGeo, terrainMat);
-  terrainMesh.position.set(0, -2.18, 0);
-  scene.add(terrainMesh);
+  const waveDotsMesh = new THREE.Points(waveGeo, waveMat);
+  waveDotsMesh.position.set(0, -2.18, 0);
+  scene.add(waveDotsMesh);
 
-  // ==================== GPU ATMOSPHERIC PARTICLE FIELD (1 DRAW CALL) ====================
-  const PARTICLE_COUNT = isMobile ? 520 : 1500;
+  // 6) DEEP AMBIENT BOKEH STARFIELD (1 DRAW CALL — 1,400 DESKTOP / 500 MOBILE)
+  const PARTICLE_COUNT = isMobile ? 500 : 1400;
   const particlePositions = new Float32Array(PARTICLE_COUNT * 3);
   const particleSeeds = new Float32Array(PARTICLE_COUNT * 3);
 
   for (let i = 0; i < PARTICLE_COUNT; i++) {
-    // Deterministic Fibonacci-like spherical distribution (zero external randomness spikes)
     const u = ((i * 0.61803398875) % 1);
     const v = ((i * 0.38196601125 + 0.13) % 1);
     const theta = u * Math.PI * 2;
     const phi = Math.acos(2 * v - 1);
-    const r = 4.2 + ((i * 1.3247179572) % 1) * 14.5;
+    const r = 4.4 + ((i * 1.3247179572) % 1) * 14.5;
 
     particlePositions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
     particlePositions[i * 3 + 1] = r * Math.cos(phi) * 0.68 + 0.4;
     particlePositions[i * 3 + 2] = r * Math.sin(phi) * Math.sin(theta);
 
     particleSeeds[i * 3] = ((i * 0.7548776662) % 1);
-    particleSeeds[i * 3 + 1] = 0.7 + ((i * 0.5698402909) % 1) * 1.8;
-    particleSeeds[i * 3 + 2] = (i % 5 === 0) ? 1.0 : 0.0;
+    particleSeeds[i * 3 + 1] = 0.65 + ((i * 0.5698402909) % 1) * 1.6;
+    particleSeeds[i * 3 + 2] = (i % 4 === 0) ? 1.0 : 0.0;
   }
 
   const particleGeo = new THREE.BufferGeometry();
@@ -475,14 +608,14 @@ function initWebGLStage() {
       void main() {
         vec3 pos = position;
         float t = uTime * (0.16 + aSeed.x * 0.18);
-        pos.y += sin(t + pos.x * 0.35) * 0.28;
-        pos.x += cos(t * 0.8 + pos.z * 0.25) * 0.18;
-        pos += normalize(pos + vec3(0.0001)) * (uShock * 0.55);
+        pos.y += sin(t + pos.x * 0.35) * 0.26;
+        pos.x += cos(t * 0.8 + pos.z * 0.25) * 0.16;
+        pos += normalize(pos + vec3(0.0001)) * (uShock * 0.52);
 
         vec4 mvPos = modelViewMatrix * vec4(pos, 1.0);
         gl_Position = projectionMatrix * mvPos;
-        float size = (aSeed.y * 14.0 + aSeed.z * 8.0) * uPixelRatio;
-        gl_PointSize = clamp(size / max(-mvPos.z, 1.5), 1.5, 22.0);
+        float size = (aSeed.y * 12.5 + aSeed.z * 7.5) * uPixelRatio;
+        gl_PointSize = clamp(size / max(-mvPos.z, 1.5), 1.4, 18.0);
         vMix = aSeed.z;
         vTwinkle = 0.45 + 0.55 * sin(uTime * (1.2 + aSeed.x * 2.0) + aSeed.x * 25.0);
       }
@@ -498,7 +631,7 @@ function initWebGLStage() {
         if (d > 0.5) discard;
         float soft = pow(1.0 - d * 2.0, 2.2);
         vec3 col = mix(uColorB, uColorA, vMix);
-        gl_FragColor = vec4(col, soft * vTwinkle * 0.72);
+        gl_FragColor = vec4(col, soft * vTwinkle * 0.68);
       }
     `,
   });
@@ -516,14 +649,20 @@ function initWebGLStage() {
   let pointerSmoothX = 0;
   let pointerSmoothY = 0;
   let pointerVel = 0;
+  let pointerActiveTarget = 0;
+  let pointerActiveSmooth = 0;
   let shockStrength = 0;
 
   const camTargetPos = new THREE.Vector3();
   const lookTargetPos = new THREE.Vector3();
-  const camCurrentLook = new THREE.Vector3(0, 0.05, 0);
-  const pointerWorld = new THREE.Vector3();
-  const pointerNdc = new THREE.Vector3();
-  const shardColorTmp = new THREE.Color();
+  const camCurrentLook = new THREE.Vector3(0, 0.16, 0);
+  const raycaster = new THREE.Raycaster();
+  const pointerNdc2 = new THREE.Vector2();
+  const interactPlane = new THREE.Plane(new THREE.Vector3(0, 0, 1), 0);
+  const planeNormal = new THREE.Vector3();
+  const hitWorld = new THREE.Vector3();
+  const localMouse = new THREE.Vector3();
+  const invRigMatrix = new THREE.Matrix4();
 
   const readScrollProgress = () => {
     const maxY = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
@@ -532,7 +671,6 @@ function initWebGLStage() {
   readScrollProgress();
   scrollSmooth = scrollTarget;
 
-  // Snap camera immediately to starting spline pose
   camCurve.getPointAt(scrollSmooth, camTargetPos);
   lookCurve.getPointAt(scrollSmooth, lookTargetPos);
   camera.position.copy(camTargetPos);
@@ -550,18 +688,22 @@ function initWebGLStage() {
     const ny = -(e.clientY / Math.max(1, window.innerHeight)) * 2 + 1;
     const dx = nx - pointerTargetX;
     const dy = ny - pointerTargetY;
-    pointerVel = Math.min(2.2, pointerVel + Math.hypot(dx, dy) * 3.8);
+    pointerVel = Math.min(2.4, pointerVel + Math.hypot(dx, dy) * 4.2);
     pointerTargetX = nx;
     pointerTargetY = ny;
+    pointerActiveTarget = 1;
+  };
+
+  const onPointerLeave = () => {
+    pointerActiveTarget = 0;
   };
 
   const triggerPulse = (strength = 1.0) => {
-    shockStrength = Math.min(1.6, Math.max(shockStrength, strength));
-    // Radial kinetic kick to all orbital shards
+    shockStrength = Math.min(1.65, Math.max(shockStrength, strength));
     for (let i = 0; i < SWARM_COUNT; i++) {
       const s = swarmData[i];
       const len = Math.max(0.01, Math.hypot(s.x, s.y, s.z));
-      const kick = (2.6 + (i % 5) * 0.45) * strength;
+      const kick = (2.8 + (i % 5) * 0.45) * strength;
       s.vx += (s.x / len) * kick;
       s.vy += (s.y / len) * kick + ((i % 2 === 0 ? 1 : -1) * 0.4);
       s.vz += (s.z / len) * kick;
@@ -570,11 +712,10 @@ function initWebGLStage() {
   };
 
   const onPointerDown = (e) => {
-    // Allow interactive shockwave when clicking non-control areas
     if (e.target && e.target.closest && e.target.closest('a, button, input, .cmd-box, .lightbox-inner')) {
       return;
     }
-    triggerPulse(0.92);
+    triggerPulse(0.95);
   };
 
   const onResize = () => {
@@ -583,6 +724,9 @@ function initWebGLStage() {
     maxDpr = Math.min(window.devicePixelRatio || 1, 2);
     renderer.setPixelRatio(maxDpr);
     renderer.setSize(w, h, false);
+    coreUniforms.uPixelRatio.value = maxDpr;
+    ringDotsUniforms.uPixelRatio.value = maxDpr;
+    waveUniforms.uPixelRatio.value = maxDpr;
     particleUniforms.uPixelRatio.value = maxDpr;
     camera.aspect = w / h;
     camera.fov = w <= 900 ? 54 : 44;
@@ -600,18 +744,33 @@ function initWebGLStage() {
   let perfSampleCount = 0;
   let perfDegraded = false;
 
+  const applyMoodImmediate = () => {
+    activeBg.copy(targetMood.bg);
+    sceneFog.color.copy(targetMood.bg);
+    coreUniforms.uColorA.value.copy(targetMood.coreA);
+    coreUniforms.uColorB.value.copy(targetMood.coreB);
+    coreUniforms.uColorHot.value.copy(targetMood.coreHot);
+    ringDotsUniforms.uColor.value.copy(targetMood.ring);
+    ringDotsUniforms.uColorHot.value.copy(targetMood.coreHot);
+    waveUniforms.uColorA.value.copy(targetMood.gridA);
+    waveUniforms.uColorB.value.copy(targetMood.gridB);
+    rimLight.color.copy(targetMood.lightRim);
+    bounceLight.color.copy(targetMood.lightBounce);
+    particleUniforms.uColorA.value.copy(targetMood.particleA);
+    particleUniforms.uColorB.value.copy(targetMood.particleB);
+  };
+
   const setMood = (name) => {
     if (!MOODS[name]) return currentMood;
     currentMood = name;
     targetMood = MOODS[name];
-    // Update accent shard tint cleanly
     for (let i = 0; i < SWARM_COUNT; i++) {
       if (swarmData[i].isAccent) {
-        swarmMesh.setColorAt(i, targetMood.rim);
+        swarmMesh.setColorAt(i, targetMood.coreB);
       }
     }
     if (swarmMesh.instanceColor) swarmMesh.instanceColor.needsUpdate = true;
-    triggerPulse(0.65);
+    triggerPulse(0.7);
     if (reducedMotion) {
       applyMoodImmediate();
       renderSingleFrame(0);
@@ -619,124 +778,114 @@ function initWebGLStage() {
     return currentMood;
   };
 
-  const applyMoodImmediate = () => {
-    activeBg.copy(targetMood.bg);
-    sceneFog.color.copy(targetMood.bg);
-    coreUniforms.uColorA.value.copy(targetMood.coreA);
-    coreUniforms.uColorB.value.copy(targetMood.coreB);
-    coreUniforms.uRimColor.value.copy(targetMood.rim);
-    cageEdgesMat.color.copy(targetMood.wire);
-    haloUniforms.uColor.value.copy(targetMood.ring);
-    terrainUniforms.uGridColor.value.copy(targetMood.grid);
-    rimLight.color.copy(targetMood.lightRim);
-    bounceLight.color.copy(targetMood.lightBounce);
-    particleUniforms.uColorA.value.copy(targetMood.particleA);
-    particleUniforms.uColorB.value.copy(targetMood.particleB);
-  };
-
   const renderSingleFrame = (dt) => {
     if (disposed || contextLost) return;
 
     elapsed += dt;
 
-    // Smooth color transitions across active mood
-    const colorLerp = dt > 0 ? Math.min(1, dt * 4.2) : 1;
+    const colorLerp = dt > 0 ? Math.min(1, dt * 4.4) : 1;
     activeBg.lerp(targetMood.bg, colorLerp);
     sceneFog.color.copy(activeBg);
     coreUniforms.uColorA.value.lerp(targetMood.coreA, colorLerp);
     coreUniforms.uColorB.value.lerp(targetMood.coreB, colorLerp);
-    coreUniforms.uRimColor.value.lerp(targetMood.rim, colorLerp);
-    cageEdgesMat.color.lerp(targetMood.wire, colorLerp);
-    haloUniforms.uColor.value.lerp(targetMood.ring, colorLerp);
-    terrainUniforms.uGridColor.value.lerp(targetMood.grid, colorLerp);
+    coreUniforms.uColorHot.value.lerp(targetMood.coreHot, colorLerp);
+    ringDotsUniforms.uColor.value.lerp(targetMood.ring, colorLerp);
+    ringDotsUniforms.uColorHot.value.lerp(targetMood.coreHot, colorLerp);
+    waveUniforms.uColorA.value.lerp(targetMood.gridA, colorLerp);
+    waveUniforms.uColorB.value.lerp(targetMood.gridB, colorLerp);
     rimLight.color.lerp(targetMood.lightRim, colorLerp);
     bounceLight.color.lerp(targetMood.lightBounce, colorLerp);
     particleUniforms.uColorA.value.lerp(targetMood.particleA, colorLerp);
     particleUniforms.uColorB.value.lerp(targetMood.particleB, colorLerp);
 
-    // Critically damped scroll & pointer interpolation
-    const damp = dt > 0 ? 1 - Math.exp(-6.5 * dt) : 1;
+    const damp = dt > 0 ? 1 - Math.exp(-6.8 * dt) : 1;
     scrollSmooth += (scrollTarget - scrollSmooth) * damp;
     pointerSmoothX += (pointerTargetX - pointerSmoothX) * damp;
     pointerSmoothY += (pointerTargetY - pointerSmoothY) * damp;
-    pointerVel *= Math.exp(-5.0 * dt);
-    shockStrength *= Math.exp(-2.8 * dt);
+    pointerActiveSmooth += (pointerActiveTarget - pointerActiveSmooth) * damp;
+    pointerVel *= Math.exp(-4.8 * dt);
+    shockStrength *= Math.exp(-2.6 * dt);
 
-    // Update shader uniforms
-    coreUniforms.uTime.value = elapsed;
-    coreUniforms.uShock.value = shockStrength;
-    coreUniforms.uMouseVel.value = pointerVel;
+    // Sculptural motion
+    coreDotsMesh.rotation.y = elapsed * 0.22 + pointerSmoothX * 0.36;
+    coreDotsMesh.rotation.x = Math.sin(elapsed * 0.32) * 0.16 - pointerSmoothY * 0.24;
 
-    haloUniforms.uTime.value = elapsed;
-    haloUniforms.uShock.value = shockStrength;
+    ringDotsMesh.rotation.y = -elapsed * 0.12 - pointerSmoothX * 0.18;
+    ringDotsMesh.rotation.x = pointerSmoothY * 0.14;
 
-    terrainUniforms.uTime.value = elapsed;
-    terrainUniforms.uScroll.value = scrollSmooth;
-    terrainUniforms.uShock.value = shockStrength;
+    gimbalRing.rotation.z = elapsed * 0.34;
+    gimbalRing.rotation.x = Math.PI * 0.38 + Math.sin(elapsed * 0.45) * 0.14 + pointerSmoothY * 0.2;
 
-    particleUniforms.uTime.value = elapsed;
-    particleUniforms.uShock.value = shockStrength;
-
-    // Sculptural motion (hero core, crystal cage, gyroscopic rings)
-    coreMesh.rotation.y = elapsed * 0.24 + pointerSmoothX * 0.45;
-    coreMesh.rotation.x = Math.sin(elapsed * 0.35) * 0.18 - pointerSmoothY * 0.28;
-
-    cageMesh.rotation.y = -elapsed * 0.14 - pointerSmoothX * 0.25;
-    cageMesh.rotation.z = elapsed * 0.09;
-    const pulseScale = 1.0 + shockStrength * 0.085;
-    cageMesh.scale.setScalar(pulseScale);
-
-    ringInner.rotation.z = elapsed * 0.36;
-    ringInner.rotation.x = Math.PI * 0.36 + Math.sin(elapsed * 0.5) * 0.14 + pointerSmoothY * 0.22;
-
-    ringOuter.rotation.z = -elapsed * 0.24;
-    ringOuter.rotation.y = -0.42 + Math.cos(elapsed * 0.4) * 0.16 + pointerSmoothX * 0.24;
-
-    haloMesh.rotation.z = elapsed * 0.52;
-
-    // Subtle float of entire rig
-    heroRig.position.y = (window.innerWidth <= 900 ? 1.28 : 0.94) + Math.sin(elapsed * 0.85) * 0.12 - scrollSmooth * 0.38;
+    heroRig.position.y = (window.innerWidth <= 900 ? 1.26 : 0.92) + Math.sin(elapsed * 0.85) * 0.11 - scrollSmooth * 0.36;
+    heroRig.updateMatrixWorld(true);
 
     // Scroll spline camera + pointer parallax
     camCurve.getPointAt(scrollSmooth, camTargetPos);
     lookCurve.getPointAt(scrollSmooth, lookTargetPos);
-
-    camTargetPos.x += pointerSmoothX * 0.58;
-    camTargetPos.y += pointerSmoothY * 0.32;
+    camTargetPos.x += pointerSmoothX * 0.56;
+    camTargetPos.y += pointerSmoothY * 0.3;
     camera.position.lerp(camTargetPos, dt > 0 ? Math.min(1, dt * 6.0) : 1);
     camCurrentLook.lerp(lookTargetPos, dt > 0 ? Math.min(1, dt * 6.0) : 1);
     camera.lookAt(camCurrentLook);
+    camera.updateMatrixWorld(true);
 
-    // Project pointer into local heroRig plane for shard spring repulsion
-    pointerNdc.set(pointerSmoothX, pointerSmoothY, 0.45).unproject(camera);
-    pointerWorld.copy(pointerNdc).sub(heroRig.position);
+    // Accurate raycast onto camera-facing plane through heroRig center for GPU dot parting
+    pointerNdc2.set(pointerSmoothX, pointerSmoothY);
+    raycaster.setFromCamera(pointerNdc2, camera);
+    camera.getWorldDirection(planeNormal).negate();
+    interactPlane.setFromNormalAndCoplanarPoint(planeNormal, heroRig.position);
+    if (raycaster.ray.intersectPlane(interactPlane, hitWorld)) {
+      invRigMatrix.copy(coreDotsMesh.matrixWorld).invert();
+      localMouse.copy(hitWorld).applyMatrix4(invRigMatrix);
+      coreUniforms.uMouse3D.value.copy(localMouse);
+    }
 
-    // Update orbital instanced swarm with spring-damper physics (zero allocations)
+    // Update GPU shader uniforms
+    coreUniforms.uTime.value = elapsed;
+    coreUniforms.uScroll.value = scrollSmooth;
+    coreUniforms.uShock.value = shockStrength;
+    coreUniforms.uMouseVel.value = pointerVel;
+    coreUniforms.uMouseActive.value = pointerActiveSmooth;
+
+    ringDotsUniforms.uTime.value = elapsed;
+    ringDotsUniforms.uShock.value = shockStrength;
+
+    waveUniforms.uTime.value = elapsed;
+    waveUniforms.uScroll.value = scrollSmooth;
+    waveUniforms.uShock.value = shockStrength;
+
+    particleUniforms.uTime.value = elapsed;
+    particleUniforms.uShock.value = shockStrength;
+
+    // Update spring-physics micro-crystal swarm (zero allocations)
     const stepDt = Math.min(dt || 0.016, 0.033);
-    const stiffness = 14.0;
+    const stiffness = 14.5;
     const damping = Math.exp(-4.6 * stepDt);
+    const hitLocalX = hitWorld.x - heroRig.position.x;
+    const hitLocalY = hitWorld.y - heroRig.position.y;
 
     for (let i = 0; i < SWARM_COUNT; i++) {
       const s = swarmData[i];
       s.angle += s.speed * stepDt;
 
       const tx = Math.cos(s.angle) * s.radius;
-      const ty = Math.sin(s.angle * 2.0) * Math.sin(s.incl) * 0.95;
+      const ty = Math.sin(s.angle * 2.0) * Math.sin(s.incl) * 0.92;
       const tz = Math.sin(s.angle) * s.radius * Math.cos(s.incl);
 
-      // Spring pull toward orbital home
       s.vx += (tx - s.x) * stiffness * stepDt;
       s.vy += (ty - s.y) * stiffness * stepDt;
       s.vz += (tz - s.z) * stiffness * stepDt;
 
-      // Soft cursor repulsion field
-      const rx = s.x - pointerWorld.x * 0.85;
-      const ry = s.y - pointerWorld.y * 0.85;
-      const dSq = rx * rx + ry * ry;
-      if (dSq < 2.25 && dSq > 0.0001) {
-        const inv = (1.5 - Math.sqrt(dSq)) * 4.5 * stepDt;
-        s.vx += (rx / Math.sqrt(dSq)) * inv;
-        s.vy += (ry / Math.sqrt(dSq)) * inv;
+      if (pointerActiveSmooth > 0.02) {
+        const rx = s.x - hitLocalX;
+        const ry = s.y - hitLocalY;
+        const dSq = rx * rx + ry * ry;
+        if (dSq < 2.6 && dSq > 0.0001) {
+          const dist = Math.sqrt(dSq);
+          const inv = (1.62 - dist) * 5.2 * pointerActiveSmooth * stepDt;
+          s.vx += (rx / dist) * inv;
+          s.vy += (ry / dist) * inv;
+        }
       }
 
       s.vx *= damping;
@@ -749,13 +898,12 @@ function initWebGLStage() {
 
       tmpObj.position.set(s.x, s.y, s.z);
       tmpObj.rotation.set(elapsed * 0.9 + i, elapsed * 0.7 + i * 0.5, 0);
-      tmpObj.scale.setScalar(s.scale * (1.0 + shockStrength * 0.22));
+      tmpObj.scale.setScalar(s.scale * (1.0 + shockStrength * 0.25));
       tmpObj.updateMatrix();
       swarmMesh.setMatrixAt(i, tmpObj.matrix);
     }
     swarmMesh.instanceMatrix.needsUpdate = true;
 
-    // Gentle parallax drift of ambient particle field
     particleField.rotation.y = elapsed * 0.022 + pointerSmoothX * 0.08;
     particleField.rotation.x = pointerSmoothY * 0.04;
 
@@ -773,7 +921,7 @@ function initWebGLStage() {
     lastNow = now;
     const clampedDt = Math.min(Math.max(rawMs * 0.001, 0.001), 0.05);
 
-    // Adaptive FPS_FLOOR guard: trim DPR / points gracefully on constrained GPUs
+    // Adaptive FPS_FLOOR guard: trim DPR / secondary dot counts cleanly on constrained GPUs
     if (!perfDegraded && rawMs > 0 && rawMs < 250) {
       avgFrameMs = avgFrameMs * 0.92 + rawMs * 0.08;
       perfSampleCount++;
@@ -781,7 +929,11 @@ function initWebGLStage() {
         perfDegraded = true;
         maxDpr = 1;
         renderer.setPixelRatio(1);
+        coreUniforms.uPixelRatio.value = 1;
+        ringDotsUniforms.uPixelRatio.value = 1;
+        waveUniforms.uPixelRatio.value = 1;
         particleUniforms.uPixelRatio.value = 1;
+        coreDotsGeo.setDrawRange(0, Math.floor(CORE_DOTS * 0.65));
         particleGeo.setDrawRange(0, Math.floor(PARTICLE_COUNT * 0.5));
       }
     }
@@ -848,6 +1000,7 @@ function initWebGLStage() {
     }
     window.removeEventListener('scroll', onScroll);
     window.removeEventListener('pointermove', onPointerMove);
+    document.removeEventListener('mouseleave', onPointerLeave);
     window.removeEventListener('pointerdown', onPointerDown);
     window.removeEventListener('resize', onResize);
     document.removeEventListener('visibilitychange', onVisibilityChange);
@@ -857,22 +1010,17 @@ function initWebGLStage() {
       reducedMotionQuery.removeEventListener('change', onReducedMotionChange);
     }
 
-    coreGeo.dispose();
-    coreMat.dispose();
-    cageGeo.dispose();
-    cageMat.dispose();
-    cageEdgesGeo.dispose();
-    cageEdgesMat.dispose();
-    ringInnerGeo.dispose();
-    ringOuterGeo.dispose();
+    coreDotsGeo.dispose();
+    coreDotsMat.dispose();
+    ringDotsGeo.dispose();
+    ringDotsMat.dispose();
+    gimbalGeo.dispose();
     metalMat.dispose();
-    haloGeo.dispose();
-    haloMat.dispose();
     shardGeo.dispose();
     shardMat.dispose();
     swarmMesh.dispose();
-    terrainGeo.dispose();
-    terrainMat.dispose();
+    waveGeo.dispose();
+    waveMat.dispose();
     particleGeo.dispose();
     particleMat.dispose();
     envRT.dispose();
@@ -883,6 +1031,7 @@ function initWebGLStage() {
 
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('pointermove', onPointerMove, { passive: true });
+  document.addEventListener('mouseleave', onPointerLeave);
   window.addEventListener('pointerdown', onPointerDown, { passive: true });
   window.addEventListener('resize', onResize, { passive: true });
   document.addEventListener('visibilitychange', onVisibilityChange);
@@ -893,7 +1042,6 @@ function initWebGLStage() {
   }
   window.addEventListener('pagehide', dispose, { once: true });
 
-  // Fade canvas smoothly in once first frame draws
   renderSingleFrame(0.016);
   canvas.classList.add('is-ready');
   startLoop();
@@ -905,6 +1053,7 @@ function initWebGLStage() {
     getStats: () => ({
       ready: !disposed && !contextLost,
       mood: currentMood,
+      totalDots: CORE_DOTS + RING_DOTS + WAVE_COUNT + PARTICLE_COUNT,
       drawCalls: renderer.info.render.calls,
       triangles: renderer.info.render.triangles,
       scrollProgress: Number(scrollSmooth.toFixed(3)),
