@@ -16,6 +16,14 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.188.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.188.0/examples/jsm/"
+      }
+    }
+  </script>
   <script>document.documentElement.classList.add('js');</script>
   <style>
     /* Force black immediately so the page can never flash white */
@@ -549,7 +557,9 @@
       overflow: hidden;
       border-top: 1px solid var(--border-soft);
       border-bottom: 1px solid var(--border-soft);
-      background: #040404;
+      background: rgba(3, 5, 7, 0.8);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       padding: 15px 0;
       -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
       mask-image: linear-gradient(90deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
@@ -929,16 +939,103 @@
       .app-card.is-orphan .feat-list { grid-template-columns: 1fr; }
     }
 
-    /* ==================== HERO STAGE (AGENT WAVE DNA) ==================== */
+    /* ==================== WEBGL PRO MAX FULL-VIEWPORT 3D STAGE ==================== */
+    .webgl-stage {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.85s var(--ease-out-expo);
+    }
+
+    .webgl-stage.is-ready {
+      opacity: 1;
+    }
+
+    .scene-dock {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 20px;
+      padding: 4px 5px 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(6, 9, 11, 0.62);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    }
+
+    .scene-dock-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.11em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-right: 4px;
+    }
+
+    .scene-live-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+      box-shadow: 0 0 10px rgba(52, 211, 153, 0.85);
+    }
+
+    .mood-btn {
+      height: 27px;
+      padding: 0 11px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 500;
+      color: var(--muted);
+      border: 1px solid transparent;
+      transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.16s ease;
+    }
+
+    .mood-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .mood-btn.is-active {
+      color: #050809;
+      background: #ffffff;
+      border-color: #ffffff;
+    }
+
+    .mood-btn--pulse {
+      color: #a7f3d0;
+      border-color: rgba(52, 211, 153, 0.34);
+      background: rgba(52, 211, 153, 0.1);
+    }
+
+    .mood-btn--pulse:hover {
+      color: #ffffff;
+      border-color: rgba(52, 211, 153, 0.8);
+      background: rgba(52, 211, 153, 0.22);
+      transform: scale(1.03);
+    }
+
+    /* ==================== HERO STAGE (WEBGL PRO MAX + AGENT WAVE DNA) ==================== */
     .hero-frame {
       position: relative;
+      z-index: 2;
       min-height: 100vh;
       min-height: 100dvh;
       display: grid;
       grid-template-rows: auto 1fr auto;
       overflow: hidden;
       isolation: isolate;
-      background: #000000;
+      background: transparent;
     }
 
     .hero-media {
@@ -947,25 +1044,7 @@
       z-index: 0;
       overflow: hidden;
       pointer-events: none;
-      background: #000000;
-    }
-
-    .hero-video {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: center 38%;
-      opacity: 0;
-      transform: scale(1.03);
-      transition: opacity 0.65s ease, transform 1.8s var(--ease-out-expo);
-      will-change: opacity, transform;
-    }
-
-    .hero-video.is-ready {
-      opacity: 0.92;
-      transform: scale(1);
+      background: transparent;
     }
 
     .hero-media::after {
@@ -973,8 +1052,8 @@
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.08) 28%, rgba(0, 0, 0, 0.36) 66%, rgba(0, 0, 0, 0.92) 90%, #000000 100%),
-        radial-gradient(ellipse 70% 45% at 50% 78%, rgba(0, 0, 0, 0.55) 0%, transparent 72%);
+        linear-gradient(180deg, rgba(2, 4, 5, 0.44) 0%, rgba(2, 4, 5, 0.02) 26%, rgba(2, 4, 5, 0.18) 54%, rgba(2, 4, 5, 0.82) 86%, rgba(2, 4, 5, 0.92) 100%),
+        radial-gradient(ellipse 68% 42% at 50% 78%, rgba(2, 4, 5, 0.62) 0%, transparent 72%);
       pointer-events: none;
     }
 
@@ -1373,13 +1452,13 @@
       z-index: 2;
       padding: clamp(84px, 9.5vw, 136px) var(--header-x);
       border-top: 1px solid var(--border-soft);
-      background: #000000;
+      background: rgba(2, 4, 6, 0.82);
     }
 
     .section--ambient {
       background:
-        radial-gradient(ellipse 65% 42% at 50% 0%, rgba(255, 255, 255, 0.035), transparent 70%),
-        #000000;
+        radial-gradient(ellipse 65% 42% at 50% 0%, rgba(52, 211, 153, 0.045), transparent 70%),
+        rgba(2, 4, 6, 0.78);
     }
 
     .wrap {
@@ -2067,7 +2146,9 @@
       z-index: 2;
       padding: 40px var(--header-x) max(108px, env(safe-area-inset-bottom));
       border-top: 1px solid var(--border-soft);
-      background: #000000;
+      background: rgba(2, 4, 6, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
     }
 
     .footer-inner {
@@ -2219,16 +2300,17 @@
       }
 
       .logo, .header-cta, .burger { position: relative; z-index: 80; }
-      .burger { display: grid; }
+      .burger { display: grid; opacity: 1 !important; transform: none !important; animation: none !important; }
 
       .menu-backdrop {
         display: block;
         position: fixed;
         inset: 0;
         z-index: 40;
-        background: rgba(6, 6, 6, 0.55);
+        background: rgba(6, 6, 6, 0.68);
         opacity: 0;
         visibility: hidden;
+        pointer-events: none;
         transition: opacity 0.28s ease, visibility 0.28s ease;
       }
 
@@ -2236,13 +2318,18 @@
       body.menu-open .menu-backdrop {
         opacity: 1;
         visibility: visible;
+        pointer-events: auto;
         backdrop-filter: blur(24px);
         -webkit-backdrop-filter: blur(24px);
       }
 
       .nav {
+        display: none;
         position: fixed;
         inset: 0;
+        width: 100%;
+        height: 100%;
+        justify-self: stretch;
         z-index: 45;
         flex-direction: column;
         justify-content: center;
@@ -2256,6 +2343,7 @@
       }
 
       body.menu-open .nav {
+        display: flex;
         opacity: 1;
         visibility: visible;
         pointer-events: auto;
@@ -2269,11 +2357,11 @@
       }
 
       .hero { padding: 28px 20px 44px; }
-      .hero-video { object-position: center 18%; }
+      .scene-dock { flex-wrap: wrap; justify-content: center; border-radius: 14px; padding: 6px 10px; }
       .hero-media::after {
         background:
-          linear-gradient(180deg, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0.14) 24%, rgba(0, 0, 0, 0.58) 54%, rgba(0, 0, 0, 0.94) 86%, #000000 100%),
-          radial-gradient(ellipse 95% 58% at 50% 60%, rgba(0, 0, 0, 0.65) 0%, transparent 78%);
+          linear-gradient(180deg, rgba(2, 4, 5, 0.45) 0%, rgba(2, 4, 5, 0.06) 24%, rgba(2, 4, 5, 0.48) 54%, rgba(2, 4, 5, 0.90) 86%, rgba(2, 4, 5, 0.95) 100%),
+          radial-gradient(ellipse 95% 58% at 50% 60%, rgba(2, 4, 5, 0.62) 0%, transparent 78%);
       }
 
       .stats {
@@ -2358,16 +2446,16 @@
         filter: none !important;
       }
       .bar-fill { transform: scaleX(1) !important; }
-      .hero-video { opacity: 0.88 !important; transform: none !important; }
+      .webgl-stage { opacity: 1 !important; }
     }
   </style>
 </head>
 <body style="background:#000;color:#fff">
+  <canvas class="webgl-stage" id="webgl-stage" aria-hidden="true"></canvas>
   <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
   <div class="cursor-aura" id="cursor-aura" aria-hidden="true"></div>
   <div class="cursor-ring" id="cursor-ring" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
-  <div class="menu-backdrop" id="menu-backdrop" aria-hidden="true"></div>
 
   <!-- Floating Glass Pill Dock (glides in smoothly after Hero) -->
   <nav class="float-dock" id="float-dock" aria-label="Quick navigation">
@@ -2389,18 +2477,8 @@
 
   <!-- ==================== HERO FRAME ==================== -->
   <div class="hero-frame" id="top">
-    <div class="hero-media" aria-hidden="true">
-      <video
-        class="hero-video"
-        id="hero-video"
-        src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260818_072341_50851634-bbc3-4c33-9acc-7647d4db44aa.mp4"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="auto"
-      ></video>
-    </div>
+    <div class="hero-media" aria-hidden="true"></div>
+    <div class="menu-backdrop" id="menu-backdrop" aria-hidden="true"></div>
 
     <header class="header">
       <a class="logo appear appear--scale" style="--d:0.08s" href="#top" aria-label="LevXDev Home">
@@ -2417,7 +2495,7 @@
 
       <a class="btn btn-solid header-cta appear appear--scale" style="--d:0.34s" href="#apps">Download</a>
 
-      <button class="burger appear appear--scale" style="--d:0.34s" id="burger" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
+      <button class="burger" id="burger" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="Open menu">
         <span class="burger-bars" aria-hidden="true">
           <span></span><span></span><span></span>
         </span>
@@ -2453,6 +2531,14 @@
             <span>GitHub @LevXDev</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
           </a>
+        </div>
+
+        <div class="scene-dock appear appear--soft" style="--d:1.28s" role="group" aria-label="Interactive 3D WebGL stage controls">
+          <span class="scene-dock-label"><span class="scene-live-dot" aria-hidden="true"></span>WebGL2 3D</span>
+          <button class="mood-btn is-active" type="button" data-mood="emerald">Emerald</button>
+          <button class="mood-btn" type="button" data-mood="chrome">Chrome</button>
+          <button class="mood-btn" type="button" data-mood="obsidian">Obsidian</button>
+          <button class="mood-btn mood-btn--pulse" id="webgl-pulse-btn" type="button">Pulse</button>
         </div>
       </div>
     </main>
@@ -3138,18 +3224,18 @@
     (() => {
       const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-      /* 1. Hero video graceful fade-in */
-      const video = document.getElementById('hero-video');
-      if (video) {
-        const showVideo = () => video.classList.add('is-ready');
-        if (video.readyState >= 2) showVideo();
-        else {
-          video.addEventListener('loadeddata', showVideo, { once: true });
-          video.addEventListener('canplay', showVideo, { once: true });
-          setTimeout(showVideo, 1200);
-        }
-        if (reducedMotion) { video.pause(); showVideo(); }
-      }
+      /* 1. Interactive WebGL Pro Max Mood & Shockwave Controls */
+      const moodBtns = [...document.querySelectorAll('.mood-btn[data-mood]')];
+      const setSceneMood = (mood) => {
+        moodBtns.forEach((b) => b.classList.toggle('is-active', b.dataset.mood === mood));
+        window.__levWebGL?.setMood(mood);
+      };
+      moodBtns.forEach((btn) => {
+        btn.addEventListener('click', () => setSceneMood(btn.dataset.mood));
+      });
+      document.getElementById('webgl-pulse-btn')?.addEventListener('click', () => {
+        window.__levWebGL?.pulse(1.25);
+      });
 
       /* 2. Fail-safe entrance release */
       const appearEls = document.querySelectorAll('.appear');
@@ -3523,7 +3609,6 @@
       const spyLinks = [...document.querySelectorAll('.dock-link[data-spy]')];
       const spySections = spyLinks.map((a) => document.getElementById(a.dataset.spy)).filter(Boolean);
       const heroCopy = document.querySelector('.hero-copy');
-      const heroVid = document.getElementById('hero-video');
       const leviPeeks = [...document.querySelectorAll('.levi-stage-peek, .levi-tea-peek, .dev-peek')];
 
       let scrollRaf = 0;
@@ -3550,9 +3635,6 @@
           if (heroCopy) {
             heroCopy.style.transform = `translate3d(0, ${(hp * -42).toFixed(1)}px, 0)`;
             heroCopy.style.opacity = (1 - hp * 0.72).toFixed(3);
-          }
-          if (heroVid && heroVid.classList.contains('is-ready')) {
-            heroVid.style.transform = `scale(${(1 + hp * 0.08).toFixed(4)})`;
           }
           // Subtle scroll drift on peeking pixel Levis
           leviPeeks.forEach((el) => {
@@ -3754,7 +3836,11 @@
         { tag: 'NAV', title: 'Jump to Hardware Benchmarks', sub: 'Levser vs Brave vs Chrome measured on Windows 11', key: '#benchmarks', run: () => document.getElementById('benchmarks')?.scrollIntoView({ behavior: 'smooth' }) },
         { tag: 'NAV', title: 'Jump to About LevXDev', sub: 'Systems philosophy & GitHub profile', key: '#about', run: () => document.getElementById('about')?.scrollIntoView({ behavior: 'smooth' }) },
         { tag: 'APP', title: 'Open codex-auto-handover on GitHub', sub: '5% quota-guard handover skill for OpenAI Codex CLI', key: 'GITHUB', run: () => window.open('https://github.com/LevXDev/codex-auto-handover', '_blank') },
-        { tag: 'APP', title: 'Open youtube-agent-codex-skill on GitHub', sub: '11 YouTube channel skills + 6 Python CLIs for Codex', key: 'GITHUB', run: () => window.open('https://github.com/LevXDev/youtube-agent-codex-skill', '_blank') }
+        { tag: 'APP', title: 'Open youtube-agent-codex-skill on GitHub', sub: '11 YouTube channel skills + 6 Python CLIs for Codex', key: 'GITHUB', run: () => window.open('https://github.com/LevXDev/youtube-agent-codex-skill', '_blank') },
+        { tag: 'CLI', title: '3D Stage: Switch to Emerald Shader Mood', sub: 'WebGL2 Three.js r188 · Obsidian-Emerald Fresnel + Rim', key: '3D', run: () => { setSceneMood('emerald'); showToast('3D Stage: Emerald mood active'); } },
+        { tag: 'CLI', title: '3D Stage: Switch to Chrome Shader Mood', sub: 'WebGL2 Three.js r188 · Liquid Ice-Chrome Specular', key: '3D', run: () => { setSceneMood('chrome'); showToast('3D Stage: Chrome mood active'); } },
+        { tag: 'CLI', title: '3D Stage: Switch to Obsidian Shader Mood', sub: 'WebGL2 Three.js r188 · Monochrome Carbon Minimal', key: '3D', run: () => { setSceneMood('obsidian'); showToast('3D Stage: Obsidian mood active'); } },
+        { tag: 'CLI', title: '3D Stage: Trigger Kinetic Shockwave Pulse', sub: 'Blast orbital InstancedMesh swarm & wave grid', key: 'PULSE', run: () => { window.__levWebGL?.pulse(1.35); showToast('3D Kinetic Pulse triggered'); } }
       ];
 
       let cmdFiltered = CMD_ITEMS.slice(), cmdSel = 0;
@@ -3814,5 +3900,6 @@
       });
     })();
   </script>
+  <script type="module" src="assets/webgl-scene.js"></script>
 </body>
 </html>
