@@ -76,8 +76,8 @@ function initWebGLStage() {
   // ==================== SCROLL-SCRUBBED CATMULL-ROM CAMERA SPLINE ====================
   const camCurve = new THREE.CatmullRomCurve3(
     [
-      new THREE.Vector3(0.0, 0.24, 9.95),
-      new THREE.Vector3(2.3, -1.8, 8.6),
+      new THREE.Vector3(0.0, 0.22, 8.95),
+      new THREE.Vector3(2.3, -1.8, 8.4),
       new THREE.Vector3(-3.2, -3.4, 7.6),
       new THREE.Vector3(2.6, 2.8, 7.8),
       new THREE.Vector3(0.0, 0.65, 8.4),
@@ -89,7 +89,7 @@ function initWebGLStage() {
 
   const lookCurve = new THREE.CatmullRomCurve3(
     [
-      new THREE.Vector3(0.0, 0.2, 0.0),
+      new THREE.Vector3(0.0, 0.26, 0.0),
       new THREE.Vector3(-0.15, 0.14, 0.0),
       new THREE.Vector3(0.2, 0.0, 0.0),
       new THREE.Vector3(-0.1, 0.08, 0.0),
@@ -114,7 +114,7 @@ function initWebGLStage() {
 
   // ==================== BUILD LEVI 3D CONSTELLATION + SPIRAL MORPH TARGETS ====================
   const leviRig = new THREE.Group();
-  leviRig.position.set(0, isMobile ? 0.85 : 0.42, 0);
+  leviRig.position.set(0, isMobile ? 0.92 : 0.34, 0);
   scene.add(leviRig);
 
   const rawCount = Math.floor(LEVI_POINTS.length / 6);
@@ -174,14 +174,14 @@ function initWebGLStage() {
     homeSpiral[outIdx * 3 + 1] = Math.sin(ang) * r;
     homeSpiral[outIdx * 3 + 2] = gauss() * (0.04 + baseR * 0.025);
 
-    // Every single dot has unique autonomous float phase, speed & subtle amplitude
+    // Every single dot has unique autonomous float phase & fine facial-safe amplitude
     driftPhase[outIdx] = rand() * Math.PI * 2;
-    driftFreq[outIdx] = 0.75 + rand() * 1.35;
-    driftAmp[outIdx] = 0.022 + rand() * 0.042;
+    driftFreq[outIdx] = 0.85 + rand() * 1.45;
+    driftAmp[outIdx] = 0.015 + rand() * 0.026;
 
-    // Razor-crisp optical pinpoint starlight sizing so Levi's eyes, bangs & cravat stay 4K sharp
-    metaA[outIdx * 3] = 1.1 + lSize * 0.92;
-    metaA[outIdx * 3 + 1] = Math.min(1.22, lBright * 1.02);
+    // Laser-sharp optical starlight sizing so all 6,577 face details (eyes, nose, lips, bangs) pop crisply!
+    metaA[outIdx * 3] = 0.96 + lSize * 0.88;
+    metaA[outIdx * 3 + 1] = Math.min(1.28, lBright * 1.08);
     metaA[outIdx * 3 + 2] = lRole;
     outIdx++;
   }
@@ -259,10 +259,10 @@ function initWebGLStage() {
         vec4 mvPos = modelViewMatrix * vec4(position, 1.0);
         gl_Position = projectionMatrix * mvPos;
 
-        float persp = 9.95 / max(-mvPos.z, 1.8);
-        float twinkle = 0.78 + 0.22 * sin(uTime * (1.8 + fract(aPhase) * 2.6) + aPhase * 5.0);
+        float persp = 8.95 / max(-mvPos.z, 1.8);
+        float twinkle = 0.8 + 0.2 * sin(uTime * (1.8 + fract(aPhase) * 2.6) + aPhase * 5.0);
         float ptSize = aMetaA.x * persp * uPixelRatio * uSizeScale * (1.0 + aEnergy * 0.75);
-        gl_PointSize = clamp(ptSize, 1.25 * uPixelRatio, 14.0 * uPixelRatio);
+        gl_PointSize = clamp(ptSize, 1.25 * uPixelRatio, 13.0 * uPixelRatio);
 
         vBright = aMetaA.y * twinkle;
         vColorRole = aMetaA.z;
@@ -461,7 +461,7 @@ function initWebGLStage() {
 
     // Gentle sculptural 3D tilt following pointer so Levi's star-face shows real depth parallax!
     const narrow = window.innerWidth <= 900;
-    leviRig.position.y = (narrow ? 0.85 : 0.42) - scrollSmooth * 0.26;
+    leviRig.position.y = (narrow ? 0.92 : 0.34) - scrollSmooth * 0.28;
     leviRig.rotation.y = pointerSmoothX * 0.24 * (1 - morph * 0.5) + Math.sin(elapsed * 0.38) * 0.045;
     leviRig.rotation.x = -pointerSmoothY * 0.16 * (1 - morph * 0.5) + Math.cos(elapsed * 0.31) * 0.025;
     leviRig.updateMatrixWorld(true);
@@ -469,7 +469,7 @@ function initWebGLStage() {
     // Scroll camera spline + responsive mobile distance + gentle parallax
     camCurve.getPointAt(scrollSmooth, camTargetPos);
     lookCurve.getPointAt(scrollSmooth, lookTargetPos);
-    if (narrow) camTargetPos.z += 3.2;
+    if (narrow) camTargetPos.z += 3.8;
     camTargetPos.x += pointerSmoothX * 0.42;
     camTargetPos.y += pointerSmoothY * 0.26;
     camera.position.lerp(camTargetPos, dt > 0 ? Math.min(1, dt * 6.0) : 1);
