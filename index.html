@@ -271,35 +271,42 @@
       user-select: none;
     }
 
-    .levi-tea-peek img {
-      width: 102px;
+    .levi-tea-peek img,
+    .levi-tea-peek canvas {
+      width: 112px;
       height: auto;
       display: block;
       filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.85));
     }
 
-    /* Interactive fixed corner Pixel Levi companion (appears smoothly after Hero so it never overlaps hero stats) */
+    .levi-anim-canvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+      cursor: pointer;
+      display: block;
+    }
+
+    /* Interactive fixed corner Animated Pixel Levi companion (perched cleanly above Hero stats, glides lower on scroll) */
     .levi-companion {
       position: fixed;
       right: 20px;
-      bottom: 20px;
+      bottom: 84px;
       z-index: 65;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
       gap: 8px;
       pointer-events: none;
-      opacity: 0;
-      transform: translateY(16px);
-      transition: opacity 0.32s ease, transform 0.32s var(--ease-out-expo);
-    }
-
-    .levi-companion.is-visible {
       opacity: 1;
       transform: none;
+      transition: bottom 0.42s var(--ease-out-expo), opacity 0.32s ease, transform 0.32s var(--ease-out-expo);
     }
 
-    .levi-companion.is-visible .levi-companion-btn {
+    .levi-companion.is-scrolled {
+      bottom: 20px;
+    }
+
+    .levi-companion .levi-companion-btn {
       pointer-events: auto;
     }
 
@@ -348,22 +355,30 @@
       box-shadow: 0 14px 32px rgba(0, 0, 0, 0.8), 0 0 18px rgba(52, 211, 153, 0.18);
     }
 
-    .levi-companion-btn img {
-      width: 66px;
+    .levi-companion-btn img,
+    .levi-companion-btn canvas {
+      width: 82px;
       height: auto;
       display: block;
     }
 
     .levi-companion-tag {
-      margin-top: 2px;
+      margin-top: 3px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
       font-size: 9.5px;
+      font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--muted);
+      transition: color 0.25s ease;
     }
 
+    .levi-companion-tag[data-state="coding"] { color: #34d399; }
+    .levi-companion-tag[data-state="coffee"] { color: #fbbf24; }
+    .levi-companion-tag[data-state="sleepy"] { color: #93c5fd; }
+
     .dev-coding-art {
-      width: 112px;
+      width: 122px;
       height: auto;
       display: block;
       flex: none;
@@ -2456,7 +2471,7 @@
       .levi-stage-peek .levi-bubble { font-size: 11px; padding: 5px 9px; margin-bottom: 14px; }
       .levi-coding-vignette { width: 92px; }
       .levi-tea-peek { top: -52px; right: 12px; }
-      .levi-tea-peek img { width: 80px; }
+      .levi-tea-peek img, .levi-tea-peek canvas { width: 86px; }
       .levi-tea-peek .levi-bubble { display: none; }
       .levi-companion { display: none; }
       .site-footer { padding-bottom: max(46px, env(safe-area-inset-bottom)); }
@@ -2779,7 +2794,7 @@
           <p class="sec-sub">
             All seven open-source projects published under LevXDev — with real performance metrics, binary sizes, key features, and direct GitHub releases.
           </p>
-          <img class="levi-coding-vignette pixel-art" src="assets/pixel/levi-coding.png" alt="Pixel art Levi coding in Rust with a steaming teacup">
+          <canvas class="levi-coding-vignette levi-anim-canvas pixel-art" data-levi-anim="apps" data-start-state="coding" width="240" height="208" role="img" aria-label="Animated Pixel Levi coding, drinking coffee, and sleeping"></canvas>
         </div>
       </div>
 
@@ -3056,8 +3071,8 @@
       <div class="bench-grid" id="bench-grid" data-reveal style="--rd:120ms">
         <article class="bench-card glow-card bench-card--tea">
           <div class="levi-tea-peek" aria-hidden="true">
-            <span class="levi-bubble">Tch. 426 MB idle?</span>
-            <img class="pixel-art" src="assets/pixel/levi-tea.png" alt="">
+            <span class="levi-bubble" id="levi-tea-bubble">Coffee break. Keep your RAM clean.</span>
+            <canvas class="levi-anim-canvas pixel-art" data-levi-anim="bench" data-start-state="coffee" data-bubble-target="levi-tea-bubble" width="240" height="208" role="img" aria-label="Animated Pixel Levi sipping coffee over benchmarks"></canvas>
           </div>
           <div class="bench-head">
             <h3 class="bench-name">Idle Private RAM</h3>
@@ -3187,7 +3202,7 @@
       <div class="dev-card glow-card" data-reveal style="--rd:140ms">
         <img class="dev-peek pixel-art" src="assets/logos/mini-levi.png" alt="Mini pixel Levi mascot peeking over LevXDev card">
         <div class="dev-left">
-          <img class="dev-coding-art pixel-art" src="assets/pixel/levi-coding.png" alt="Pixel Levi coding on a Rust laptop">
+          <canvas class="dev-coding-art levi-anim-canvas pixel-art" data-levi-anim="about" data-start-state="sleepy" width="240" height="208" role="img" aria-label="Animated Pixel Levi coding, sipping coffee, and dozing off"></canvas>
           <div>
             <p class="dev-kicker">Independent Systems Developer</p>
             <h3 class="dev-name">LevXDev <span>@LevXDev</span></h3>
@@ -3231,12 +3246,12 @@
     </div>
   </footer>
 
-  <!-- Interactive Floating Pixel Levi Companion -->
+  <!-- Interactive Floating Animated Pixel Levi Companion -->
   <div class="levi-companion" id="levi-companion">
-    <div class="levi-companion-msg" id="levi-companion-msg" role="status" aria-live="polite">Tch. Keep your RAM clean.</div>
-    <button class="levi-companion-btn" id="levi-companion-btn" type="button" aria-label="Pixel Levi status quote">
-      <img class="pixel-art" src="assets/pixel/levi-coding.png" alt="Pixel Levi coding">
-      <span class="levi-companion-tag">LevXDev</span>
+    <div class="levi-companion-msg" id="levi-companion-msg" role="status" aria-live="polite">Compiling pure Rust. 0 MB bloat.</div>
+    <button class="levi-companion-btn" id="levi-companion-btn" type="button" aria-label="Animated Pixel Levi — click to switch Coding, Coffee, or Sleepy">
+      <canvas class="levi-anim-canvas pixel-art" data-levi-anim="companion" data-start-state="coding" data-tag-target="levi-companion-tag" data-bubble-target="levi-companion-msg" width="240" height="208"></canvas>
+      <span class="levi-companion-tag" id="levi-companion-tag" data-state="coding">CODING</span>
     </button>
   </div>
 
@@ -3632,52 +3647,29 @@
       /* 8. Interactive Pixel Levi Mouse-Hover Physics & Corner Companion */
       const pet = document.getElementById('levi-companion');
       const petBtn = document.getElementById('levi-companion-btn');
-      const petMsg = document.getElementById('levi-companion-msg');
-      if (pet && petBtn && petMsg) {
-        const QUOTES = [
-          'Tch. Keep your RAM clean.',
-          '7.8 MB idle. No excuses.',
-          '815 KB LevWhatsapp. Pure Rust.',
-          '120 FPS NVENC. Clean cut.',
-          'Try Ctrl+K to jump anywhere.',
-          '7 open-source projects by @LevXDev.'
-        ];
-        let qi = 0, hideTimer = 0;
-        const speak = () => {
-          petMsg.textContent = QUOTES[qi % QUOTES.length];
-          qi++;
+      if (pet && petBtn) {
+        let hideTimer = 0;
+        const showBubble = () => {
           pet.classList.add('is-talking');
           clearTimeout(hideTimer);
           hideTimer = setTimeout(() => pet.classList.remove('is-talking'), 3600);
         };
-        petBtn.addEventListener('click', () => {
-          speak();
-          window.__levWebGL?.pulse(0.75);
-        });
-        petBtn.addEventListener('pointerenter', () => {
-          speak();
-        });
-        const togglePet = () => {
-          const show = window.scrollY > 260;
-          pet.classList.toggle('is-visible', show);
-          if (!show) pet.classList.remove('is-talking');
+        petBtn.addEventListener('click', showBubble);
+        petBtn.addEventListener('pointerenter', showBubble);
+        const togglePetPos = () => {
+          pet.classList.toggle('is-scrolled', window.scrollY > 220);
         };
-        window.addEventListener('scroll', togglePet, { passive: true });
-        togglePet();
+        window.addEventListener('scroll', togglePetPos, { passive: true });
+        togglePetPos();
       }
 
-      // Attach interactive hover spring, cursor-dodge/tilt & click hop to EVERY Pixel Levi sprite
+      // Attach interactive hover spring, cursor-dodge/tilt & click hop to static Pixel Levi sprites
       const stagePeekQuotes = ['7.8 MB RAM. Clean.', 'Tch. Watch the blades.', 'Zero Electron. Ever.', 'Pure Rust. Fast cuts.'];
-      const teaPeekQuotes = ['Tch. 426 MB idle?', '82 ms cold start.', 'Keep your RAM spotless.', 'Sip tea. Ship Rust.'];
-      let sqi = 0, tqi = 0;
+      let sqi = 0;
 
       const leviInteractiveTargets = [
         { trigger: document.querySelector('.levi-stage-peek'), sprite: document.querySelector('.levi-stage-peek img'), bubble: document.getElementById('levi-stage-quote'), quotes: stagePeekQuotes, nextQ: () => stagePeekQuotes[++sqi % stagePeekQuotes.length], lift: -12, tilt: 16 },
-        { trigger: document.querySelector('.levi-tea-peek'), sprite: document.querySelector('.levi-tea-peek img'), bubble: document.querySelector('.levi-tea-peek .levi-bubble'), quotes: teaPeekQuotes, nextQ: () => teaPeekQuotes[++tqi % teaPeekQuotes.length], lift: -12, tilt: 16 },
-        { trigger: document.querySelector('.levi-coding-vignette'), sprite: document.querySelector('.levi-coding-vignette'), lift: -10, tilt: 14 },
         { trigger: document.querySelector('.dev-peek'), sprite: document.querySelector('.dev-peek'), lift: -16, tilt: 18 },
-        { trigger: document.querySelector('.dev-coding-art'), sprite: document.querySelector('.dev-coding-art'), lift: -10, tilt: 14 },
-        { trigger: document.querySelector('.levi-companion-btn'), sprite: document.querySelector('.levi-companion-btn img'), lift: -8, tilt: 16 },
         { trigger: document.querySelector('.badge'), sprite: document.querySelector('.badge-levi'), lift: -5, tilt: 18, skipIdle: true }
       ];
 
@@ -3812,7 +3804,7 @@
           if (!cRaf) cRaf = requestAnimationFrame(cursorLoop);
 
           // Hover cursor expansion on interactive elements & Pixel Levi sprites
-          const overInteractive = !!e.target.closest('a, button, input, .stage-viewport, .levi-sprite, .levi-stage-peek, .levi-tea-peek');
+          const overInteractive = !!e.target.closest('a, button, input, .stage-viewport, .levi-sprite, .levi-anim-canvas, .levi-stage-peek, .levi-tea-peek');
           if (ring) ring.classList.toggle('is-hover', overInteractive);
         }, { passive: true });
 
@@ -4027,5 +4019,6 @@
     })();
   </script>
   <script type="module" src="assets/webgl-scene.js"></script>
+  <script src="assets/levi-anim.js" defer></script>
 </body>
 </html>
