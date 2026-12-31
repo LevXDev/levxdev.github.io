@@ -2862,7 +2862,7 @@
         <button class="metal-pill suite-tab is-active" role="tab" aria-selected="true" data-app="browser">
           <img src="assets/logos/levser-browser.png" alt="">
           <span>Levser Browser</span>
-          <span class="tab-meta">v1.1.0</span>
+          <span class="tab-meta" data-rel="ver">v1.2.2</span>
         </button>
         <button class="metal-pill suite-tab" role="tab" aria-selected="false" data-app="levwhatsapp">
           <img src="assets/logos/levwhatsapp.png" alt="">
@@ -2901,26 +2901,26 @@
               </div>
               <div>
                 <h3 class="app-name" id="app-name">Levser Browser</h3>
-                <span class="app-tag" id="app-tag">v1.1.0 · Windows 10/11 · Rust + adblock-rust + TUI Palette</span>
+                <span class="app-tag" id="app-tag">v1.2.2 · Windows 10/11 · Rust + adblock-rust + TUI Palette</span>
               </div>
             </div>
 
             <p class="app-desc" id="app-desc">
-              Ultra-fast, low-RAM Windows browser written in pure Rust. Features Brave's adblock-rust engine, a keyboard-native TUI Command Palette (Ctrl+K), Smart Website Dark Mode, !bangs, Chrome Web Store CRX3 extensions, and cryptographically attested GitHub Actions builds.
+              Ultra-fast, low-RAM Windows browser written in pure Rust. Features Brave's adblock-rust engine, live tab tear-off across monitors, a keyboard-native TUI Command Palette (Ctrl+K), Smart Website Dark Mode, !bangs, Chrome Web Store CRX3 extensions, and cryptographically attested GitHub Actions builds.
             </p>
 
             <div class="spec-list" id="app-specs">
               <div class="spec-row"><span class="spec-k">Idle Private RAM</span><span class="spec-v">7.8 MB (44× lower than Brave)</span></div>
-              <div class="spec-row"><span class="spec-k">New in v1.1.0</span><span class="spec-v">Ctrl+K TUI Palette · Smart Dark · !bangs</span></div>
+              <div class="spec-row"><span class="spec-k">New in v1.2.2</span><span class="spec-v">Live tab tear-off · Faster search</span></div>
               <div class="spec-row"><span class="spec-k">Shield &amp; Trust</span><span class="spec-v">adblock-rust · CRX3 · gh attestation</span></div>
             </div>
           </div>
 
           <div>
             <div class="showcase-actions">
-              <a class="btn btn-solid" id="app-dl" href="https://github.com/LevXDev/levser-browser/releases/download/v1.1.0/LevserBrowserSetup.exe" target="_blank" rel="noopener">
+              <a class="btn btn-solid" id="app-dl" href="https://github.com/LevXDev/levser-browser/releases/latest/download/LevserBrowserSetup.exe" target="_blank" rel="noopener">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" x2="12" y1="15" y2="3"/></svg>
-                <span id="app-dl-label">Download v1.1.0 Setup (4.7 MB)</span>
+                <span id="app-dl-label">Download v1.2.2 Setup (6.0 MB)</span>
               </a>
               <a class="btn btn-ghost" id="app-repo" href="https://github.com/LevXDev/levser-browser" target="_blank" rel="noopener">
                 <span>View Source</span>
@@ -2935,12 +2935,12 @@
 
         <div class="showcase-stage">
           <div class="stage-viewport" id="stage-viewport" role="button" tabindex="0" aria-label="Zoom screenshot fullscreen">
-            <img class="stage-shot" id="stage-shot" src="assets/screens/levser-browser-palette.png" alt="Levser Browser v1.1.0 TUI Command Palette running on Windows 11">
+            <img class="stage-shot" id="stage-shot" src="assets/screens/levser-browser-palette.png" alt="Levser Browser TUI Command Palette running on Windows 11">
             <div class="scan-beam" id="stage-scan-beam" aria-hidden="true"></div>
             <span class="stage-zoom-hint">Click to zoom ↗</span>
           </div>
           <div class="stage-bar">
-            <span class="stage-caption" id="stage-caption">v1.1.0 TUI Command Palette (Ctrl+K) with fuzzy search, live RAM &amp; !bangs</span>
+            <span class="stage-caption" id="stage-caption">TUI Command Palette (Ctrl+K) with fuzzy search, live RAM &amp; !bangs</span>
             <div class="shot-pills" id="shot-pills" role="group" aria-label="Screenshot views"></div>
           </div>
         </div>
@@ -2986,24 +2986,24 @@
                 <p class="card-sub">Rust · Win32 · Brave adblock-rust</p>
               </div>
             </div>
-            <span class="ver-pill">v1.1.0 · MIT</span>
+            <span class="ver-pill"><span data-rel="ver">v1.2.2</span> · MIT</span>
           </div>
 
           <div class="card-nums">
             <div class="num-cell"><span class="num-val">7.8 MB</span><span class="num-lbl">Idle RAM</span></div>
             <div class="num-cell"><span class="num-val">82 ms</span><span class="num-lbl">Cold Start</span></div>
-            <div class="num-cell"><span class="num-val">4.0 MB</span><span class="num-lbl">Rust EXE</span></div>
+            <div class="num-cell"><span class="num-val" data-rel="exe">5.4 MB</span><span class="num-lbl">Rust EXE</span></div>
           </div>
 
           <ul class="feat-list">
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Keyboard-native <strong>TUI Command Palette (Ctrl+K)</strong> + quick <strong>!bangs</strong></span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span><strong>Live tab tear-off</strong> across monitors + <strong>Ctrl+K TUI</strong> + <strong>!bangs</strong></span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Native Brave <strong>adblock-rust</strong> + <strong>Smart Website Dark Mode</strong></span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Chrome Web Store <strong>CRX3 extensions</strong>, Save HTML (Ctrl+S) &amp; Translate</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg><span>Public GitHub CI with <strong>Build Provenance Attestation</strong> &amp; SHA-256</span></li>
           </ul>
 
           <div class="card-actions">
-            <a class="btn btn-solid btn-sm" href="https://github.com/LevXDev/levser-browser/releases/download/v1.1.0/LevserBrowserSetup.exe" target="_blank" rel="noopener">Download v1.1.0</a>
+            <a class="btn btn-solid btn-sm" href="https://github.com/LevXDev/levser-browser/releases/latest/download/LevserBrowserSetup.exe" target="_blank" rel="noopener"><span>Download <span data-rel="ver">v1.2.2</span></span></a>
             <button class="btn btn-ghost btn-sm" type="button" data-pick-app="browser">Preview UI</button>
             <a class="btn btn-ghost btn-sm" href="https://github.com/LevXDev/levser-browser" target="_blank" rel="noopener">GitHub ↗</a>
           </div>
@@ -3509,26 +3509,29 @@
       document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
       window.matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 
+      /* Latest Levser Browser release: these values show until GitHub answers, or when it does not */
+      const LEVSER = { ver: 'v1.2.2', setup: '6.0 MB', exe: '5.4 MB' };
+
       /* 4. Interactive Preview Switcher */
       const APPS = {
         browser: {
           name: 'Levser Browser',
           quote: 'Ctrl+K TUI. 4 MB idle.',
-          tag: 'v1.1.0 · Windows 10/11 · Rust + adblock-rust + TUI Palette',
+          get tag() { return `${LEVSER.ver} · Windows 10/11 · Rust + adblock-rust + TUI Palette`; },
           logo: 'assets/logos/levser-browser.png',
-          desc: "Ultra-fast, low-RAM Windows browser written in pure Rust. Features Brave's adblock-rust engine, a keyboard-native TUI Command Palette (Ctrl+K), Smart Website Dark Mode, !bangs, Chrome Web Store CRX3 extensions, and cryptographically attested GitHub Actions builds.",
+          desc: "Ultra-fast, low-RAM Windows browser written in pure Rust. Features Brave's adblock-rust engine, live tab tear-off across monitors, a keyboard-native TUI Command Palette (Ctrl+K), Smart Website Dark Mode, !bangs, Chrome Web Store CRX3 extensions, and cryptographically attested GitHub Actions builds.",
           specs: [
             ['Idle Private RAM', '7.8 MB (44× lower than Brave)'],
-            ['New in v1.1.0', 'Ctrl+K TUI Palette · Smart Dark · !bangs'],
+            ['New in v1.2.2', 'Live tab tear-off · Faster search'],
             ['Shield & Trust', 'adblock-rust · CRX3 · gh attestation']
           ],
-          dlHref: 'https://github.com/LevXDev/levser-browser/releases/download/v1.1.0/LevserBrowserSetup.exe',
-          dlLabel: 'Download v1.1.0 Setup (4.7 MB)',
+          dlHref: 'https://github.com/LevXDev/levser-browser/releases/latest/download/LevserBrowserSetup.exe',
+          get dlLabel() { return `Download ${LEVSER.ver} Setup (${LEVSER.setup})`; },
           repoHref: 'https://github.com/LevXDev/levser-browser',
           altHref: 'https://github.com/LevXDev/levser-browser/releases/latest',
-          altLabel: 'All Levser Browser v1.1.0 assets & SHA-256 on GitHub ↗',
+          get altLabel() { return `All Levser Browser ${LEVSER.ver} assets & SHA-256 on GitHub ↗`; },
           shots: [
-            { label: 'Ctrl+K TUI', src: 'assets/screens/levser-browser-palette.png', caption: 'v1.1.0 TUI Command Palette (Ctrl+K) with fuzzy search, live RAM & !bangs' },
+            { label: 'Ctrl+K TUI', src: 'assets/screens/levser-browser-palette.png', caption: 'TUI Command Palette (Ctrl+K) with fuzzy search, live RAM & !bangs' },
             { label: 'Home & Speed', src: 'assets/screens/levser-browser-home.png', caption: 'Home tab with live RAM telemetry & native ad-block counter' },
             { label: 'Live Suggest', src: 'assets/screens/levser-browser-suggest.png', caption: 'Instant omnibox suggestions with zero tracking' },
             { label: 'First-Run Intro', src: 'assets/screens/levser-browser-intro.png', caption: 'Native Windows onboarding highlighting Rust memory footprint' }
@@ -3705,6 +3708,26 @@
       }
 
       tabBtns.forEach((b) => b.addEventListener('click', () => renderApp(b.dataset.app)));
+
+      fetch('https://api.github.com/repos/LevXDev/levser-browser/releases/latest')
+        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+        .then((rel) => {
+          const size = (name) => {
+            const a = rel.assets.find((x) => x.name === name);
+            return a && (a.size / 1048576).toFixed(1) + ' MB';
+          };
+          if (!/^v\d+(\.\d+)+$/.test(rel.tag_name)) return;
+          LEVSER.ver = rel.tag_name;
+          LEVSER.setup = size('LevserBrowserSetup.exe') || LEVSER.setup;
+          LEVSER.exe = size('Levser.exe') || LEVSER.exe;
+          document.querySelectorAll('[data-rel]').forEach((el) => { el.textContent = LEVSER[el.dataset.rel]; });
+          if (document.querySelector('[data-app="browser"].is-active')) {
+            elTag.textContent = APPS.browser.tag;
+            elDlLabel.textContent = APPS.browser.dlLabel;
+            elAlt.textContent = APPS.browser.altLabel;
+          }
+        })
+        .catch(() => { /* offline or rate limited: keep the values above */ });
       document.querySelectorAll('[data-pick-app]').forEach((btn) => {
         btn.addEventListener('click', () => {
           renderApp(btn.dataset.pickApp);
@@ -4252,12 +4275,12 @@
       };
 
       const CMD_ITEMS = [
-        { tag: 'APP', title: 'Preview Levser Browser v1.1.0', sub: '7.8 MB idle RAM · Ctrl+K TUI · Brave adblock-rust', key: 'PREVIEW', run: () => { renderApp('browser'); document.getElementById('preview')?.scrollIntoView({ behavior: 'smooth' }); } },
+        { tag: 'APP', get title() { return `Preview Levser Browser ${LEVSER.ver}`; }, sub: '7.8 MB idle RAM · Ctrl+K TUI · Brave adblock-rust', key: 'PREVIEW', run: () => { renderApp('browser'); document.getElementById('preview')?.scrollIntoView({ behavior: 'smooth' }); } },
         { tag: 'APP', title: 'Preview LevWhatsapp v1.0.0', sub: '815 KB Rust WhatsApp · 6 Accounts · Privacy Blur · PIN Lock', key: 'PREVIEW', run: () => { renderApp('levwhatsapp'); document.getElementById('preview')?.scrollIntoView({ behavior: 'smooth' }); } },
         { tag: 'APP', title: 'Preview LevPCTR v1.0.0', sub: '0.59 MB · 120 FPS NVENC P2P Remote PC · X25519 + UAC', key: 'PREVIEW', run: () => { renderApp('levpctr'); document.getElementById('preview')?.scrollIntoView({ behavior: 'smooth' }); } },
         { tag: 'APP', title: 'Preview LevserCast v1.0.0', sub: '2.36 MB Lite AirPlay 2 receiver for iPhone/Mac on Windows', key: 'PREVIEW', run: () => { renderApp('levsercast'); document.getElementById('preview')?.scrollIntoView({ behavior: 'smooth' }); } },
         { tag: 'APP', title: 'Preview Levroid Cast v1.0.0', sub: '0.54 MB Windows + Kotlin Android APK · Wi-Fi QR & USB ADB', key: 'PREVIEW', run: () => { renderApp('levroidcast'); document.getElementById('preview')?.scrollIntoView({ behavior: 'smooth' }); } },
-        { tag: 'DL',  title: 'Download Levser Browser v1.1.0 Setup', sub: 'LevserBrowserSetup.exe (4.7 MB · CI Attested)', key: 'EXE', run: () => window.open('https://github.com/LevXDev/levser-browser/releases/download/v1.1.0/LevserBrowserSetup.exe', '_blank') },
+        { tag: 'DL',  get title() { return `Download Levser Browser ${LEVSER.ver} Setup`; }, get sub() { return `LevserBrowserSetup.exe (${LEVSER.setup} · CI Attested)`; }, key: 'EXE', run: () => window.open('https://github.com/LevXDev/levser-browser/releases/latest/download/LevserBrowserSetup.exe', '_blank') },
         { tag: 'DL',  title: 'Download LevWhatsapp v1.0.0 Setup', sub: 'LevWhatsappSetup.exe (1.39 MB · CI Attested)', key: 'EXE', run: () => window.open('https://github.com/LevXDev/levwhatsapp/releases/download/v1.0.0/LevWhatsappSetup.exe', '_blank') },
         { tag: 'CLI', title: 'Copy Attestation Verify (Levser Browser)', sub: 'gh attestation verify LevserBrowserSetup.exe --repo LevXDev/levser-browser', key: 'COPY', run: () => { navigator.clipboard?.writeText('gh attestation verify LevserBrowserSetup.exe --repo LevXDev/levser-browser'); showToast('Copied gh attestation verify command!'); } },
         { tag: 'CLI', title: 'Copy Attestation Verify (LevWhatsapp)', sub: 'gh attestation verify LevWhatsappSetup.exe --repo LevXDev/levwhatsapp', key: 'COPY', run: () => { navigator.clipboard?.writeText('gh attestation verify LevWhatsappSetup.exe --repo LevXDev/levwhatsapp'); showToast('Copied LevWhatsapp attestation verify command!'); } },
